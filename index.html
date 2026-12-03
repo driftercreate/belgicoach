@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BelgiCoach — Interactive Belgian Express Coach Simulator & Booking</title>
+  <style>
+    /* ==========================================================================
+       1. PURE EMBEDDED CSS VARIABLES & RESET (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================== */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --border-color: #e2e8f0;
+      --brand-dark: #0f172a;
+      --brand-amber: #f59e0b;
+      --brand-amber-bright: #facc15;
+      --brand-red: #dc2626;
+      --brand-emerald: #10b981;
+      --brand-sky: #0284c7;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.22);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    /* ==========================================================================
+       2. TOP NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      background: linear-gradient(90deg, #090d16 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .belgian-flag-badge {
+      display: flex;
+      width: 34px;
+      height: 24px;
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+
+    .belgian-flag-badge span {
+      flex: 1;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title em {
+      font-style: normal;
+      color: var(--brand-amber-bright);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      display: block;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid #334155;
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .tod-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      color: #cbd5e1;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .tod-btn.active {
+      background: var(--brand-amber-bright);
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .nav-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      font-size: 0.76rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover {
+      background: #334155;
+    }
+
+    .nav-btn.deploy-btn {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+    }
+
+    .nav-btn.deploy-btn:hover {
+      background: rgba(16, 185, 129, 0.28);
+    }
+
+    /* ==========================================================================
+       3. MAIN RESPONSIVE LAYOUT CONTAINER
+       ========================================================================== */
+    .main-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 1060px) {
+      .main-container {
+        grid-template-columns: 1.25fr 0.95fr;
+        align-items: start;
+      }
+    }
+
+    /* ==========================================================================
+       4. INTERACTIVE LIVE COACH STAGE (LEFT / TOP PROMINENT VIEWPORT)
+       ========================================================================== */
+    .stage-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .stage-toolbar {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stage-status-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #fde047;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulseDot 1.4s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .stage-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stage-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+
+    .stage-btn:hover {
+      background: #334155;
+    }
+
+    .stage-btn.honk-btn {
+      background: var(--brand-amber-bright);
+      color: #0f172a;
+      border-color: #eab308;
+    }
+
+    .stage-btn.honk-btn:hover {
+      background: #fde047;
+    }
+
+    /* Scenic Viewport */
+    .scenic-viewport {
+      position: relative;
+      width: 100%;
+      min-height: 350px;
+      height: 390px;
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 58%, #e0f2fe 100%);
+      transition: background 0.65s ease;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    @media (max-width: 600px) {
+      .scenic-viewport {
+        min-height: 320px;
+        height: 330px;
+      }
+    }
+
+    .stage-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* HUD Overlays inside Stage */
+    .hud-tip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 15;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #1e293b;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      max-width: 270px;
+    }
+
+    .hud-tip kbd {
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .hud-telemetry {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 15;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .telemetry-item span {
+      display: block;
+      font-size: 0.6rem;
+      color: #94a3b8;
+      letter-spacing: 0.04em;
+    }
+
+    .telemetry-item strong {
+      font-size: 0.78rem;
+    }
+
+    .telemetry-divider {
+      width: 1px;
+      height: 22px;
+      background: #334155;
+    }
+
+    /* Comic Honk Speech Bubble */
+    .honk-bubble {
+      position: absolute;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      background: #facc15;
+      color: #090d16;
+      border: 3px solid #090d16;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.82rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      white-space: nowrap;
+      pointer-events: none;
+      animation: popBubble 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .honk-bubble.hidden {
+      display: none;
+    }
+
+    @keyframes popBubble {
+      0% { transform: translate(-50%, 10px) scale(0.7); opacity: 0; }
+      100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    }
+
+    /* Stage Progress Footer */
+    .stage-progress-wrap {
+      background: #0f172a;
+      padding: 10px 16px;
+      color: #cbd5e1;
+      font-size: 0.75rem;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b 0%, #facc15 50%, #10b981 100%);
+      border-radius: 999px;
+      transition: width 0.2s linear;
+    }
+
+    /* ==========================================================================
+       5. SVG & COACH KEYFRAME ANIMATIONS
+       ========================================================================== */
+    @keyframes spinWheel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .wheel-spin {
+      animation: spinWheel var(--wheel-speed, 1.2s) linear infinite;
+    }
+
+    .wheel-paused {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes chassisBounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.2px); }
+    }
+
+    .chassis-bounce {
+      animation: chassisBounce 0.48s ease-in-out infinite;
+    }
+
+    .chassis-paused {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes honkBounce {
+      0% { transform: translateY(0) scale(1); }
+      25% { transform: translateY(-7px) scale(1.015); }
+      55% { transform: translateY(2px) scale(0.99); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .coach-honking {
+      animation: honkBounce 0.36s ease-out;
+    }
+
+    @keyframes scrollRoad {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -120; }
+    }
+
+    .road-scroll {
+      animation: scrollRoad var(--road-speed, 0.55s) linear infinite;
+    }
+
+    .road-paused {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes driftClouds {
+      from { transform: translateX(0px); }
+      to { transform: translateX(-260px); }
+    }
+
+    .clouds-drift {
+      animation: driftClouds 26s linear infinite;
+    }
+
+    @keyframes spinTurbine {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .turbine-blades {
+      animation: spinTurbine 5.5s linear infinite;
+    }
+
+    @keyframes hazardFlash {
+      0%, 49% { opacity: 1; fill: #fbbf24; }
+      50%, 100% { opacity: 0.2; fill: #92400e; }
+    }
+
+    .hazard-blink {
+      animation: hazardFlash 0.65s infinite;
+    }
+
+    @keyframes wiperMotion {
+      0%, 100% { transform: rotate(-28deg); }
+      50% { transform: rotate(24deg); }
+    }
+
+    .wiper-sweeping {
+      transform-origin: 722px 206px;
+      animation: wiperMotion 0.6s ease-in-out infinite;
+    }
+
+    @keyframes rainStreak {
+      0% { transform: translate(0, -20px); opacity: 0.75; }
+      100% { transform: translate(-38px, 380px); opacity: 0.15; }
+    }
+
+    .rain-line {
+      animation: rainStreak 0.72s linear infinite;
+    }
+
+    @keyframes confettiDrop {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(380px) rotate(540deg); opacity: 0; }
+    }
+
+    .confetti-rect {
+      animation: confettiDrop 2.4s ease-out forwards;
+    }
+
+    @keyframes puffSmoke {
+      0% { opacity: 0.7; transform: translate(0, 0) scale(0.5); }
+      100% { opacity: 0; transform: translate(-75px, -20px) scale(2.1); }
+    }
+
+    .exhaust-smoke {
+      animation: puffSmoke 0.85s ease-out forwards;
+    }
+
+    /* ==========================================================================
+       6. BOOKING & SIMULATION WIZARD (RIGHT / BOTTOM PANEL)
+       ========================================================================== */
+    .wizard-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    /* Stepper Tabs */
+    .stepper-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .step-tab {
+      padding: 12px 6px;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-bottom: 3px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .step-tab .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .step-tab.active {
+      color: #0f172a;
+      background: #ffffff;
+      border-bottom-color: var(--brand-amber);
+    }
+
+    .step-tab.active .step-num {
+      background: #0f172a;
+      color: var(--brand-amber-bright);
+    }
+
+    .step-tab.completed .step-num {
+      background: var(--brand-emerald);
+      color: #ffffff;
+    }
+
+    .wizard-body {
+      padding: 20px;
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+      animation: fadeStep 0.25s ease;
+    }
+
+    @keyframes fadeStep {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .route-selector-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .route-selector-row {
+        grid-template-columns: 1fr;
+      }
+      .swap-btn {
+        justify-self: center;
+        transform: rotate(90deg);
+      }
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: #0f172a;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    }
+
+    .swap-btn {
+      width: 38px;
+      height: 40px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .swap-btn:hover {
+      background: #e2e8f0;
+    }
+
+    /* Route Telemetry Metric Cards */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .metric-box span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .metric-box strong {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-width: 150px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: #0f172a;
+      color: var(--brand-amber-bright);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1e293b;
+    }
+
+    .btn-secondary {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #78350f;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: #fde68a;
+    }
+
+    .btn-ghost {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .btn-ghost:hover {
+      background: #e2e8f0;
+    }
+
+    /* ==========================================================================
+       7. INTERACTIVE COACH CABIN FLOORPLAN (STEP 2)
+       ========================================================================== */
+    .seat-legend {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.74rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      font-weight: 700;
+    }
+
+    .swatch {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .cabin-shell {
+      background: #0f172a;
+      border-radius: 22px;
+      padding: 14px;
+      color: #ffffff;
+      border: 3px solid #334155;
+      max-height: 355px;
+      overflow-y: auto;
+    }
+
+    .cabin-cockpit {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px dashed #334155;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .seat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 48px 1fr 1fr;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .row-aisle-tag {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: #94a3b8;
+      line-height: 1.15;
+    }
+
+    .row-aisle-tag strong {
+      display: block;
+      color: #fde047;
+      font-size: 0.62rem;
+    }
+
+    .seat-btn {
+      padding: 7px 4px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.15;
+      border: 2px solid transparent;
+    }
+
+    .seat-btn small {
+      font-size: 0.62rem;
+      font-weight: 700;
+      opacity: 0.88;
+    }
+
+    .seat-btn.tier-standard {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+
+    .seat-btn.tier-vip {
+      background: #facc15;
+      color: #090d16;
+      border-color: #eab308;
+    }
+
+    .seat-btn.tier-legroom {
+      background: #38bdf8;
+      color: #090d16;
+      border-color: #0284c7;
+    }
+
+    .seat-btn.selected {
+      background: #10b981 !important;
+      color: #ffffff !important;
+      border-color: #ffffff !important;
+      box-shadow: 0 0 0 2px #10b981;
+    }
+
+    .seat-btn.occupied {
+      background: #334155 !important;
+      color: #64748b !important;
+      border-color: #475569 !important;
+    }
+
+    /* ==========================================================================
+       8. CHECKOUT & ADD-ONS (STEP 3) + DIGITAL TICKET (STEP 4)
+       ========================================================================== */
+    .boarding-notice {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .addon-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .addon-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .addon-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: #0f172a;
+      margin-right: 8px;
+    }
+
+    .price-breakdown {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 0.82rem;
+    }
+
+    .price-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      color: #cbd5e1;
+    }
+
+    .price-total {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 8px;
+      margin-top: 8px;
+      border-top: 1px solid #334155;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--brand-amber-bright);
+    }
+
+    /* Digital Boarding Pass */
+    .boarding-pass {
+      background: linear-gradient(135deg, #090d16 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #facc15;
+      box-shadow: var(--shadow-md);
+    }
+
+    .bp-header {
+      background: linear-gradient(90deg, #090d16 33%, #facc15 33%, #facc15 66%, #dc2626 66%);
+      height: 8px;
+    }
+
+    .bp-body {
+      padding: 16px;
+    }
+
+    .bp-route {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #475569;
+      margin-bottom: 12px;
+    }
+
+    .bp-city {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .bp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      font-size: 0.78rem;
+    }
+
+    .bp-grid span {
+      display: block;
+      font-size: 0.65rem;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    .bp-qr-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #475569;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       9. GITHUB PAGES DEPLOY MODAL & TOAST NOTIFICATION
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 540px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-steps {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 16px 14px 32px;
+      font-size: 0.84rem;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .modal-steps code {
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      z-index: 70;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="belgian-flag-badge" aria-hidden="true">
+          <span style="background:#090d16;"></span>
+          <span style="background:#facc15;"></span>
+          <span style="background:#dc2626;"></span>
+        </div>
+        <div>
+          <div class="brand-title">Belgi<em>Coach</em></div>
+          <span class="brand-sub">Intercity Luxury Express • Kingdom of Belgium</span>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <!-- Time of Day Selector -->
+        <div class="pill-group" role="group" aria-label="Time of day">
+          <button type="button" class="tod-btn active" id="tod-morning" onclick="setTimeOfDay('morning')">☀️ Morning</button>
+          <button type="button" class="tod-btn" id="tod-golden" onclick="setTimeOfDay('golden')">🌅 Golden</button>
+          <button type="button" class="tod-btn" id="tod-night" onclick="setTimeOfDay('night')">🌙 Night</button>
+        </div>
+
+        <!-- Weather Toggle -->
+        <button type="button" class="nav-btn" id="weatherBtn" onclick="toggleWeather()">
+          <span id="weatherIcon">⛅</span>
+          <span id="weatherText">Clear Sky</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button type="button" class="nav-btn" id="soundBtn" onclick="toggleAudio()">
+          <span id="soundIcon">🔊</span>
+          <span id="soundText">Audio On</span>
+        </button>
+
+        <!-- Deploy Free Modal -->
+        <button type="button" class="nav-btn deploy-btn" onclick="openDeployModal()">
+          <span>🚀</span>
+          <span>Deploy Free</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN TWO-COLUMN WORKSPACE
+       ======================================================================== -->
+  <main class="main-container">
+
+    <!-- LEFT / TOP: INTERACTIVE LIVE COACH SIMULATION STAGE -->
+    <section class="stage-card" aria-label="Interactive Coach Simulation">
+      <div class="stage-toolbar">
+        <div class="stage-status-pill">
+          <span class="status-dot"></span>
+          <span id="stageStatusLabel">READY AT BRUSSELS CENTRAL TERMINAL</span>
+        </div>
+
+        <div class="stage-actions">
+          <button type="button" class="stage-btn honk-btn" onclick="honkHorn()" title="Press H or click coach">
+            <span>📯</span> Honk (H)
+          </button>
+          <button type="button" class="stage-btn" onclick="toggleDoor()">
+            <span>🚪</span> <span id="doorActionText">Toggle Door</span>
+          </button>
+          <button type="button" class="stage-btn" onclick="toggleMotion()">
+            <span id="motionIcon">⏸️</span> <span id="motionText">Pause</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scenic SVG Canvas -->
+      <div class="scenic-viewport" id="scenicViewport">
+        <div class="hud-tip">
+          💡 Click the coach to honk (or press <kbd>H</kbd>), or click the front door to board!
+        </div>
+
+        <div class="hud-telemetry">
+          <div class="telemetry-item">
+            <span>SCENERY</span>
+            <strong id="hudScenery" style="color:#fde047;">BRUSSELS</strong>
+          </div>
+          <div class="telemetry-divider"></div>
+          <div class="telemetry-item">
+            <span>ELAPSED</span>
+            <strong id="hudClock" style="color:#7dd3fc;">0h 00m</strong>
+          </div>
+          <div class="telemetry-divider"></div>
+          <div class="telemetry-item">
+            <span>SPEED</span>
+            <strong id="hudSpeed" style="color:#6ee7b7;">85 km/h</strong>
+          </div>
+        </div>
+
+        <div class="honk-bubble hidden" id="honkBubble">📯 TOOT-TOOT! Belgian Express!</div>
+
+        <svg class="stage-svg" viewBox="0 0 1000 390" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="coachBodyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e293b" />
+              <stop offset="55%" stop-color="#0f172a" />
+              <stop offset="100%" stop-color="#020617" />
+            </linearGradient>
+            <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72" />
+              <stop offset="50%" stop-color="#0c4a6e" stop-opacity="0.88" />
+              <stop offset="100%" stop-color="#082f49" stop-opacity="0.95" />
+            </linearGradient>
+            <radialGradient id="sunGlowGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
+              <stop offset="65%" stop-color="#fde047" stop-opacity="0.3" />
+              <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <!-- Night Stars Layer -->
+          <g id="starsLayer" opacity="0">
+            <circle cx="90" cy="40" r="2" fill="#ffffff" />
+            <circle cx="185" cy="64" r="1.6" fill="#fef08a" />
+            <circle cx="295" cy="34" r="2.2" fill="#ffffff" />
+            <circle cx="430" cy="52" r="1.6" fill="#ffffff" />
+            <circle cx="560" cy="30" r="2" fill="#fef08a" />
+            <circle cx="695" cy="55" r="1.8" fill="#ffffff" />
+            <circle cx="910" cy="42" r="2.2" fill="#ffffff" />
+          </g>
+
+          <!-- Sun / Moon -->
+          <circle id="sunGlow" cx="825" cy="72" r="62" fill="url(#sunGlowGrad)" />
+          <circle id="sunDisc" cx="825" cy="72" r="24" fill="#fef08a" />
+
+          <!-- Drifting Clouds -->
+          <g class="clouds-drift" opacity="0.82">
+            <g transform="translate(120, 56)" fill="#ffffff">
+              <circle cx="0" cy="12" r="16" />
+              <circle cx="20" cy="6" r="21" />
+              <circle cx="44" cy="12" r="16" />
+              <rect x="0" y="12" width="44" height="16" rx="8" />
+            </g>
+            <g transform="translate(520, 44)" fill="#ffffff">
+              <circle cx="0" cy="10" r="14" />
+              <circle cx="18" cy="4" r="18" />
+              <circle cx="38" cy="10" r="14" />
+              <rect x="0" y="10" width="38" height="14" rx="7" />
+            </g>
+            <g transform="translate(920, 62)" fill="#ffffff">
+              <circle cx="0" cy="12" r="16" />
+              <circle cx="20" cy="6" r="21" />
+              <circle cx="44" cy="12" r="16" />
+              <rect x="0" y="12" width="44" height="16" rx="8" />
+            </g>
+          </g>
+
+          <!-- Dynamic Belgian City Skyline / Countryside Architecture Layer -->
+          <g id="citySkylineLayer" style="transition: opacity 0.35s ease;"></g>
+
+          <!-- Highway Guardrail & Kilometer Posts -->
+          <rect x="0" y="294" width="1000" height="8" fill="#94a3b8" />
+          <rect x="0" y="302" width="1000" height="4" fill="#64748b" />
+
+          <!-- Asphalt Highway Road -->
+          <rect x="0" y="306" width="1000" height="84" fill="#1e293b" />
+          <line x1="0" y1="308" x2="1000" y2="308" stroke="#facc15" stroke-width="3" />
+          <line id="roadLaneLines" class="road-scroll" x1="0" y1="348" x2="1000" y2="348"
+                stroke="#f8fafc" stroke-width="5" stroke-dasharray="55 65" stroke-linecap="round" />
+          <line x1="0" y1="386" x2="1000" y2="386" stroke="#475569" stroke-width="4" />
+
+          <!-- Exhaust Smoke Group -->
+          <g id="exhaustLayer"></g>
+
+          <!-- Coach Ground Shadow -->
+          <ellipse cx="495" cy="340" rx="275" ry="13" fill="#020617" opacity="0.58" />
+
+          <!-- ===============================================================
+               TRI-AXLE LUXURY BELGIAN COACH (CLICKABLE TO HONK)
+               =============================================================== -->
+          <g id="coachRoot" onclick="honkHorn()" style="cursor: pointer;">
+            <g id="coachBodyBounce" class="chassis-bounce">
+
+              <!-- Headlight Light Cone -->
+              <polygon id="headlightCone" points="762,286 995,244 995,334 762,304" fill="url(#beamGrad)" opacity="0.38" />
+
+              <!-- Roof AC Units & Wi-Fi Dome -->
+              <rect x="330" y="124" width="120" height="12" rx="6" fill="#334155" />
+              <rect x="520" y="126" width="85" height="10" rx="5" fill="#475569" />
+
+              <!-- Main Coach Body Shell -->
+              <path d="M235 148 Q235 134 252 134 L728 134 Q752 134 760 162 L766 226 L766 298 Q766 310 752 310 L248 310 Q235 310 235 296 Z"
+                    fill="url(#coachBodyGrad)" stroke="#475569" stroke-width="2" />
+
+              <!-- Belgian Tricolor Signature Racing Stripe -->
+              <rect x="236" y="232" width="528" height="6" fill="#090d16" />
+              <rect x="236" y="238" width="528" height="7" fill="#facc15" />
+              <rect x="236" y="245" width="528" height="6" fill="#dc2626" />
+
+              <!-- Brand Livery Text on Side -->
+              <text x="415" y="224" fill="#f8fafc" font-size="14" font-weight="900" letter-spacing="2">BELGICOACH EXPRESS</text>
+
+              <!-- Panoramic Side Windows -->
+              <g id="sideWindows">
+                <rect x="255" y="148" width="68" height="62" rx="8" fill="url(#glassGrad)" stroke="#64748b" stroke-width="2" />
+                <rect x="332" y="148" width="74" height="62" rx="6" fill="url(#glassGrad)" stroke="#64748b" stroke-width="2" />
+                <rect x="415" y="148" width="74" height="62" rx="6" fill="url(#glassGrad)" stroke="#64748b" stroke-width="2" />
+                <rect x="498" y="148" width="74" height="62" rx="6" fill="url(#glassGrad)" stroke="#64748b" stroke-width="2" />
+                <rect x="581" y="148" width="66" height="62" rx="6" fill="url(#glassGrad)" stroke="#64748b" stroke-width="2" />
+              </g>
+
+              <!-- Dynamic Selected Seat Badges & Passenger Silhouettes Inside Windows -->
+              <g id="windowPassengersLayer"></g>
+
+              <!-- Front Panoramic Windshield -->
+              <path d="M704 146 L736 146 Q750 148 755 178 L758 214 L704 214 Z"
+                    fill="url(#glassGrad)" stroke="#64748b" stroke-width="2" />
+
+              <!-- LED Route Destination Display -->
+              <rect x="658" y="136" width="84" height="15" rx="4" fill="#090d16" stroke="#475569" stroke-width="1.2" />
+              <text id="ledDestText" x="700" y="147" text-anchor="middle" fill="#facc15" font-family="monospace" font-size="9" font-weight="800">BRUGES</text>
+
+              <!-- Windshield Wiper (Animated in Rain Mode) -->
+              <line id="windshieldWiper" x1="722" y1="206" x2="744" y2="156" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" opacity="0.45" />
+
+              <!-- Under-Floor Luggage Bays (Open during Step 3 Boarding) -->
+              <g id="luggageBays">
+                <rect x="405" y="256" width="90" height="42" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+                <rect x="502" y="256" width="90" height="42" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1.5" />
+                <!-- Suitcases inside when open -->
+                <g id="luggageSuitcases" opacity="0">
+                  <rect x="416" y="270" width="24" height="24" rx="4" fill="#f59e0b" />
+                  <rect x="446" y="274" width="28" height="20" rx="4" fill="#38bdf8" />
+                  <rect x="514" y="268" width="26" height="26" rx="4" fill="#ef4444" />
+                  <rect x="546" y="275" width="24" height="19" rx="4" fill="#10b981" />
+                </g>
+                <!-- Bay Doors -->
+                <rect id="bayDoor1" x="405" y="256" width="90" height="42" rx="5" fill="#0f172a" stroke="#64748b" stroke-width="1.5" style="transition: transform 0.45s ease;" />
+                <rect id="bayDoor2" x="502" y="256" width="90" height="42" rx="5" fill="#0f172a" stroke="#64748b" stroke-width="1.5" style="transition: transform 0.45s ease;" />
+              </g>
+
+              <!-- Interactive Front Passenger Door (Click to open/close) -->
+              <g id="passengerDoorGroup" onclick="event.stopPropagation(); toggleDoor();" style="cursor: pointer;">
+                <rect x="656" y="150" width="40" height="148" rx="6" fill="#020617" stroke="#64748b" stroke-width="2" />
+                <!-- Interior Steps visible when door opens -->
+                <line x1="660" y1="262" x2="692" y2="262" stroke="#facc15" stroke-width="3" />
+                <line x1="660" y1="280" x2="692" y2="280" stroke="#facc15" stroke-width="3" />
+                <!-- Sliding Door Leaf -->
+                <g id="slidingDoorLeaf" style="transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                  <rect x="657" y="151" width="38" height="146" rx="5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" />
+                  <rect x="662" y="158" width="28" height="68" rx="4" fill="url(#glassGrad)" />
+                  <rect x="687" y="236" width="4" height="18" rx="2" fill="#facc15" />
+                </g>
+              </g>
+
+              <!-- Headlights, Taillights & Hazard Indicators -->
+              <rect x="756" y="282" width="10" height="14" rx="3" fill="#fef08a" />
+              <rect x="234" y="274" width="7" height="18" rx="2" fill="#ef4444" />
+              <circle id="rearHazardLight" cx="242" cy="264" r="5" fill="#b45309" />
+              <circle id="frontHazardLight" cx="758" cy="268" r="5" fill="#b45309" />
+
+              <!-- Wheel Arches -->
+              <path d="M266 310 A28 28 0 0 1 322 310" fill="#020617" stroke="#64748b" stroke-width="2.5" />
+              <path d="M332 310 A28 28 0 0 1 388 310" fill="#020617" stroke="#64748b" stroke-width="2.5" />
+              <path d="M602 310 A30 30 0 0 1 662 310" fill="#020617" stroke="#64748b" stroke-width="3" />
+            </g>
+
+            <!-- ===============================================================
+                 SPINNING TRI-AXLE ALLOY WHEELS
+                 =============================================================== -->
+            <!-- Rear Tag Wheel -->
+            <g transform="translate(294, 310)">
+              <g id="wheelRearTag" class="wheel-spin">
+                <circle cx="0" cy="0" r="24" fill="#090d16" stroke="#334155" stroke-width="3" />
+                <circle cx="0" cy="0" r="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+                <circle cx="0" cy="0" r="5" fill="#0f172a" />
+                <line x1="0" y1="-13" x2="0" y2="13" stroke="#334155" stroke-width="2.5" />
+                <line x1="-13" y1="0" x2="13" y2="0" stroke="#334155" stroke-width="2.5" />
+                <line x1="-9" y1="-9" x2="9" y2="9" stroke="#334155" stroke-width="2.5" />
+                <line x1="-9" y1="9" x2="9" y2="-9" stroke="#334155" stroke-width="2.5" />
+                <circle cx="0" cy="-9" r="2.2" fill="#facc15" />
+              </g>
+            </g>
+
+            <!-- Rear Drive Wheel -->
+            <g transform="translate(360, 310)">
+              <g id="wheelRearDrive" class="wheel-spin">
+                <circle cx="0" cy="0" r="24" fill="#090d16" stroke="#334155" stroke-width="3" />
+                <circle cx="0" cy="0" r="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+                <circle cx="0" cy="0" r="5" fill="#0f172a" />
+                <line x1="0" y1="-13" x2="0" y2="13" stroke="#334155" stroke-width="2.5" />
+                <line x1="-13" y1="0" x2="13" y2="0" stroke="#334155" stroke-width="2.5" />
+                <line x1="-9" y1="-9" x2="9" y2="9" stroke="#334155" stroke-width="2.5" />
+                <line x1="-9" y1="9" x2="9" y2="-9" stroke="#334155" stroke-width="2.5" />
+                <circle cx="0" cy="-9" r="2.2" fill="#facc15" />
+              </g>
+            </g>
+
+            <!-- Front Steer Wheel -->
+            <g transform="translate(632, 310)">
+              <g id="wheelFront" class="wheel-spin">
+                <circle cx="0" cy="0" r="26" fill="#090d16" stroke="#334155" stroke-width="3" />
+                <circle cx="0" cy="0" r="15" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+                <circle cx="0" cy="0" r="5.5" fill="#0f172a" />
+                <line x1="0" y1="-14" x2="0" y2="14" stroke="#334155" stroke-width="2.5" />
+                <line x1="-14" y1="0" x2="14" y2="0" stroke="#334155" stroke-width="2.5" />
+                <line x1="-10" y1="-10" x2="10" y2="10" stroke="#334155" stroke-width="2.5" />
+                <line x1="-10" y1="10" x2="10" y2="-10" stroke="#334155" stroke-width="2.5" />
+                <circle cx="0" cy="-10" r="2.2" fill="#facc15" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Weather Rain & Celebration Confetti Layers -->
+          <g id="rainLayer" pointer-events="none"></g>
+          <g id="confettiLayer" pointer-events="none"></g>
+        </svg>
+      </div>
+
+      <!-- Journey Simulation Progress Bar -->
+      <div class="stage-progress-wrap">
+        <div class="progress-labels">
+          <span id="progFromLabel">📍 Departure: Brussels</span>
+          <span id="progHighwayLabel">Highway E40 West</span>
+          <span id="progToLabel">🏁 Arrival: Bruges</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="journeyProgressBar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT / BOTTOM: MULTI-STEP INTERACTIVE BOOKING & SIMULATION WIZARD -->
+    <section class="wizard-card" aria-label="Coach Booking Wizard">
+      <!-- 4-Step Tabs -->
+      <div class="stepper-bar">
+        <button type="button" class="step-tab active" id="tab-step-1" onclick="goToStep(1)">
+          <span class="step-num">1</span>
+          <span>Route</span>
+        </button>
+        <button type="button" class="step-tab" id="tab-step-2" onclick="goToStep(2)">
+          <span class="step-num">2</span>
+          <span>Seats</span>
+        </button>
+        <button type="button" class="step-tab" id="tab-step-3" onclick="goToStep(3)">
+          <span class="step-num">3</span>
+          <span>Payment</span>
+        </button>
+        <button type="button" class="step-tab" id="tab-step-4" onclick="goToStep(4)" disabled>
+          <span class="step-num">4</span>
+          <span>Ticket</span>
+        </button>
+      </div>
+
+      <div class="wizard-body">
+        <!-- ================================================================
+             STEP 1: ROUTE & JOURNEY SIMULATOR
+             ================================================================ -->
+        <div class="step-panel active" id="panel-step-1">
+          <h2 class="section-heading">1. Plan Your Belgian Route</h2>
+          <p class="section-sub">Select 2 Belgian cities to preview local architecture and simulate your journey.</p>
+
+          <div class="route-selector-row">
+            <div class="field-group">
+              <label for="fromCitySelect">From (Departure City)</label>
+              <select id="fromCitySelect" class="field-input" onchange="handleRouteChange('from')"></select>
+            </div>
+
+            <button type="button" class="swap-btn" onclick="swapCities()" title="Swap Departure & Arrival Cities">⇄</button>
+
+            <div class="field-group">
+              <label for="toCitySelect">To (Arrival City)</label>
+              <select id="toCitySelect" class="field-input" onchange="handleRouteChange('to')"></select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="passengerCountSelect">Passengers</label>
+              <select id="passengerCountSelect" class="field-input" onchange="handlePassengerChange()">
+                <option value="1">1 Passenger</option>
+                <option value="2">2 Passengers</option>
+                <option value="3">3 Passengers</option>
+                <option value="4">4 Passengers</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="travelDateInput">Departure Date & Time</label>
+              <div style="display:flex; gap:6px;">
+                <input type="date" id="travelDateInput" class="field-input" style="padding:10px 8px;" />
+                <select id="travelTimeSelect" class="field-input" style="width:95px; padding:10px 6px;">
+                  <option value="08:30">08:30</option>
+                  <option value="10:15" selected>10:15</option>
+                  <option value="13:00">13:00</option>
+                  <option value="16:45">16:45</option>
+                  <option value="19:30">19:30</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Route Metrics -->
+          <div class="metrics-strip">
+            <div class="metric-box">
+              <span>Distance</span>
+              <strong id="metricDistance">98 km</strong>
+            </div>
+            <div class="metric-box">
+              <span>Travel Time</span>
+              <strong id="metricDuration">1h 25m</strong>
+            </div>
+            <div class="metric-box">
+              <span>Base Fare / Pax</span>
+              <strong id="metricFare">€14.50</strong>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-secondary" onclick="simulateJourney()">
+              <span>🎬</span> <span id="simBtnText">Simulate Journey</span>
+            </button>
+            <button type="button" class="btn-primary" onclick="goToStep(2)">
+              <span>Next: Select Seats</span> <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             STEP 2: INTERACTIVE COACH SEAT SELECTION
+             ================================================================ -->
+        <div class="step-panel" id="panel-step-2">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <h2 class="section-heading">2. Choose Your Coach Seats</h2>
+            <span id="seatBadgeCounter" style="background:#0f172a; color:#facc15; padding:4px 10px; border-radius:999px; font-size:0.75rem; font-weight:800;">0 / 1 Selected</span>
+          </div>
+          <p class="section-sub">Click seats below—watch your passengers appear inside the coach windows!</p>
+
+          <div class="seat-legend">
+            <div class="legend-item">
+              <span class="swatch" style="background:#facc15; border:1px solid #ca8a04;"></span>
+              <span>Front VIP (+€6.00)</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch" style="background:#38bdf8; border:1px solid #0284c7;"></span>
+              <span>XL Table (+€4.00)</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch" style="background:#ffffff; border:1.5px solid #94a3b8;"></span>
+              <span>Standard (€0.00)</span>
+            </div>
+            <div class="legend-item">
+              <span class="swatch" style="background:#334155;"></span>
+              <span>Occupied</span>
+            </div>
+          </div>
+
+          <div class="cabin-shell">
+            <div class="cabin-cockpit">
+              <span>🛞 DRIVER CABIN</span>
+              <span>FRONT PANORAMA</span>
+              <span>🚪 ENTRY DOOR</span>
+            </div>
+            <div id="coachSeatGrid"></div>
+          </div>
+
+          <div class="price-breakdown">
+            <div class="price-line">
+              <span>Selected Seats:</span>
+              <strong id="selectedSeatsSummary">None selected yet</strong>
+            </div>
+            <div class="price-total">
+              <span>Current Trip Total:</span>
+              <span id="step2TotalDisplay">€14.50</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-ghost" onclick="goToStep(1)">← Back</button>
+            <button type="button" class="btn-primary" onclick="proceedToCheckout()">
+              <span>Next: Checkout & Boarding</span> <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             STEP 3: PAYMENT & BOARDING SIMULATION
+             ================================================================ -->
+        <div class="step-panel" id="panel-step-3">
+          <h2 class="section-heading">3. Checkout & Terminal Boarding</h2>
+          <div class="boarding-notice">
+            <span>🧳</span>
+            <span>Coach has pulled into the terminal bay—hazard lights active & luggage compartments open!</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="passengerNameInput">Passenger Full Name</label>
+              <input type="text" id="passengerNameInput" class="field-input" value="Lucas Peeters" placeholder="e.g. Emma Janssens" />
+            </div>
+            <div class="field-group">
+              <label for="passengerEmailInput">Ticket Email</label>
+              <input type="email" id="passengerEmailInput" class="field-input" value="lucas.peeters@belgium.be" placeholder="you@example.be" />
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom:14px;">
+            <label for="demoCardInput">Demo Payment Card (Bancontact / Visa / Mastercard)</label>
+            <input type="text" id="demoCardInput" class="field-input" value="BE68 5390 0754 7034 • Exp 09/29" />
+          </div>
+
+          <label style="display:block; font-size:0.74rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;">Optional Belgian Travel Add-Ons</label>
+          <div class="addon-list">
+            <label class="addon-item">
+              <span><input type="checkbox" id="addonWaffle" onchange="updateAllPrices()" /> 🧇 Liège Waffle & Hot Coffee Box</span>
+              <span>+€4.50</span>
+            </label>
+            <label class="addon-item">
+              <span><input type="checkbox" id="addonBike" onchange="updateAllPrices()" /> 🚲 Extra Folding Bike / XL Suitcase</span>
+              <span>+€5.00</span>
+            </label>
+          </div>
+
+          <div class="price-breakdown">
+            <div class="price-line">
+              <span id="summaryBaseLabel">Base Tickets (1 × €14.50)</span>
+              <span id="summaryBaseVal">€14.50</span>
+            </div>
+            <div class="price-line">
+              <span>Seat Upgrade Fees</span>
+              <span id="summarySeatVal">€0.00</span>
+            </div>
+            <div class="price-line">
+              <span>Travel Add-Ons</span>
+              <span id="summaryAddonVal">€0.00</span>
+            </div>
+            <div class="price-total">
+              <span>Total Amount Due</span>
+              <span id="summaryTotalVal">€14.50</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-ghost" onclick="goToStep(2)">← Seats</button>
+            <button type="button" class="btn-primary" id="confirmPayBtn" onclick="confirmAndPay()">
+              <span>💳</span> <span id="confirmPayBtnText">Confirm & Pay €14.50</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             STEP 4: CONFIRMED BOARDING PASS & CELEBRATION
+             ================================================================ -->
+        <div class="step-panel" id="panel-step-4">
+          <h2 class="section-heading">🎉 Bon Voyage! Ticket Confirmed</h2>
+          <p class="section-sub">Your seat is reserved and the coach is departing for your destination.</p>
+
+          <div class="boarding-pass">
+            <div class="bp-header"></div>
+            <div class="bp-body">
+              <div class="bp-route">
+                <div>
+                  <span style="font-size:0.65rem; color:#94a3b8; display:block;">DEPARTURE</span>
+                  <div class="bp-city" id="ticketFromCity">Brussels</div>
+                </div>
+                <div style="text-align:center; color:#facc15; font-weight:800;">
+                  <div style="font-size:1.1rem;">🚌 ➔</div>
+                  <div style="font-size:0.7rem;" id="ticketDuration">1h 25m</div>
+                </div>
+                <div style="text-align:right;">
+                  <span style="font-size:0.65rem; color:#94a3b8; display:block;">ARRIVAL</span>
+                  <div class="bp-city" id="ticketToCity">Bruges</div>
+                </div>
+              </div>
+
+              <div class="bp-grid">
+                <div>
+                  <span>Passenger</span>
+                  <strong id="ticketPassenger">Lucas Peeters</strong>
+                </div>
+                <div>
+                  <span>Date & Departure</span>
+                  <strong id="ticketDateTime">2026-12-04 • 10:15</strong>
+                </div>
+                <div>
+                  <span>Reserved Seat(s)</span>
+                  <strong id="ticketSeats" style="color:#facc15;">1A</strong>
+                </div>
+                <div>
+                  <span>Total Paid</span>
+                  <strong id="ticketPaid" style="color:#6ee7b7;">€20.50</strong>
+                </div>
+              </div>
+
+              <div class="bp-qr-row">
+                <div>
+                  <span style="font-size:0.68rem; color:#94a3b8; display:block;">BOOKING REFERENCE</span>
+                  <strong id="ticketRefCode" style="font-family:monospace; font-size:0.95rem; letter-spacing:1px;">BE-84920</strong>
+                  <span style="font-size:0.7rem; color:#cbd5e1; display:block; margin-top:2px;">Scan at coach front door</span>
+                </div>
+                <!-- Crisp Inline SVG QR Code -->
+                <svg width="64" height="64" viewBox="0 0 64 64" style="background:#ffffff; padding:5px; border-radius:8px; flex-shrink:0;">
+                  <rect x="4" y="4" width="16" height="16" fill="none" stroke="#090d16" stroke-width="4" />
+                  <rect x="9" y="9" width="6" height="6" fill="#090d16" />
+                  <rect x="44" y="4" width="16" height="16" fill="none" stroke="#090d16" stroke-width="4" />
+                  <rect x="49" y="9" width="6" height="6" fill="#090d16" />
+                  <rect x="4" y="44" width="16" height="16" fill="none" stroke="#090d16" stroke-width="4" />
+                  <rect x="9" y="49" width="6" height="6" fill="#090d16" />
+                  <rect x="26" y="6" width="6" height="6" fill="#090d16" />
+                  <rect x="26" y="18" width="12" height="6" fill="#090d16" />
+                  <rect x="6" y="26" width="12" height="6" fill="#090d16" />
+                  <rect x="24" y="30" width="8" height="8" fill="#090d16" />
+                  <rect x="38" y="26" width="10" height="6" fill="#090d16" />
+                  <rect x="52" y="32" width="8" height="10" fill="#090d16" />
+                  <rect x="26" y="44" width="6" height="14" fill="#090d16" />
+                  <rect x="38" y="48" width="12" height="10" fill="#090d16" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-secondary" onclick="honkHorn()">
+              <span>📯</span> Honk Departure Horn
+            </button>
+            <button type="button" class="btn-primary" onclick="resetForNewTrip()">
+              <span>🔄</span> Book Another Trip
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       DEPLOY FREE ON GITHUB PAGES MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="deployModal" onclick="if(event.target===this) closeDeployModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size:1.08rem; font-weight:800;">🚀 Launch Free on GitHub Pages + Free Domain</h3>
+        <button type="button" onclick="closeDeployModal()" style="width:30px; height:30px; border-radius:50%; background:#f1f5f9; font-weight:800;">✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:#475569;">
+        BelgiCoach is engineered as a <strong>100% self-contained single HTML file</strong> with zero external dependencies—perfect for free static hosting!
+      </p>
+      <ol class="modal-steps">
+        <li>
+          <strong>Create a Free GitHub Repository:</strong> Sign in at <code>github.com</code>, click <strong>New repository</strong> (e.g. <code>belgicoach</code>), and set it to <strong>Public</strong>.
+        </li>
+        <li>
+          <strong>Upload This File:</strong> Save this page as <code>index.html</code> and upload it to the root of your repository.
+        </li>
+        <li>
+          <strong>Enable GitHub Pages & Free Domain:</strong> Open <strong>Settings → Pages</strong>, choose <code>Deploy from a branch → main</code>, and click <strong>Save</strong>. Your live website goes online immediately at <code>yourname.github.io/belgicoach</code> (or connect a free domain from <code>is-a.dev</code> or <code>DuckDNS</code> under <strong>Custom domain</strong>!).
+        </li>
+      </ol>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn-primary" style="flex:none; padding:10px 20px;" onclick="closeDeployModal()">Got It!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div class="toast" id="toastBanner"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT APPLICATION LOGIC & WEB AUDIO ENGINE
+       ======================================================================== -->
+  <script>
+    // 1. SIX BELGIAN CITIES & CUSTOM ARCHITECTURAL LANDMARK SVGs
+    const BELGIAN_CITIES = {
+      brussels: {
+        id: 'brussels',
+        name: 'Brussels',
+        sky: 'linear-gradient(180deg, #38bdf8 0%, #bae6fd 60%, #e0f2fe 100%)',
+        svg: `
+          <!-- Brussels Town Hall Spire & Grand Place Guildhouses + Atomium -->
+          <g fill="#475569" opacity="0.35">
+            <rect x="60" y="175" width="75" height="120" rx="3" />
+            <polygon points="60,175 97,140 135,175" />
+            <rect x="815" y="165" width="110" height="130" rx="3" />
+          </g>
+          <!-- Town Hall Gothic Belfry Spire -->
+          <g transform="translate(175, 82)">
+            <rect x="18" y="88" width="54" height="124" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+            <polygon points="24,88 45,16 66,88" fill="#94a3b8" stroke="#475569" stroke-width="1.5" />
+            <line x1="45" y1="2" x2="45" y2="18" stroke="#facc15" stroke-width="3" />
+            <circle cx="45" cy="108" r="9" fill="#0f172a" stroke="#facc15" stroke-width="2" />
+          </g>
+          <!-- Iconic Brussels Atomium Spheres -->
+          <g transform="translate(655, 88)">
+            <line x1="65" y1="15" x2="65" y2="165" stroke="#94a3b8" stroke-width="5" />
+            <line x1="20" y1="55" x2="110" y2="125" stroke="#94a3b8" stroke-width="4" />
+            <line x1="110" y1="55" x2="20" y2="125" stroke="#94a3b8" stroke-width="4" />
+            <line x1="20" y1="55" x2="65" y2="15" stroke="#cbd5e1" stroke-width="3.5" />
+            <line x1="110" y1="55" x2="65" y2="15" stroke="#cbd5e1" stroke-width="3.5" />
+            <line x1="20" y1="125" x2="65" y2="165" stroke="#cbd5e1" stroke-width="3.5" />
+            <line x1="110" y1="125" x2="65" y2="165" stroke="#cbd5e1" stroke-width="3.5" />
+            <circle cx="65" cy="15" r="14" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
+            <circle cx="20" cy="55" r="13" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+            <circle cx="110" cy="55" r="13" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+            <circle cx="65" cy="90" r="15" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
+            <circle cx="20" cy="125" r="13" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+            <circle cx="110" cy="125" r="13" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+            <circle cx="65" cy="165" r="13" fill="#cbd5e1" stroke="#64748b" stroke-width="2" />
+          </g>
+        `
+      },
+      bruges: {
+        id: 'bruges',
+        name: 'Bruges',
+        sky: 'linear-gradient(180deg, #60a5fa 0%, #dbeafe 62%, #fef3c7 100%)',
+        svg: `
+          <!-- Bruges Medieval Belfry & Stepped-Gable Canal Houses -->
+          <g transform="translate(155, 76)">
+            <rect x="20" y="74" width="64" height="144" fill="#d97706" stroke="#92400e" stroke-width="1.5" />
+            <rect x="28" y="34" width="48" height="42" fill="#f59e0b" stroke="#92400e" stroke-width="1.5" />
+            <polygon points="24,34 52,12 80,34" fill="#78350f" />
+            <circle cx="52" cy="96" r="11" fill="#fef3c7" stroke="#78350f" stroke-width="2" />
+          </g>
+          <!-- Stepped-Gable Guild Houses -->
+          <g transform="translate(620, 148)">
+            <polygon points="0,50 10,50 10,36 22,36 22,22 36,22 36,10 52,10 52,22 66,22 66,36 78,36 78,50 88,50 88,146 0,146"
+                     fill="#b45309" stroke="#78350f" stroke-width="1.5" />
+            <polygon points="94,62 106,62 106,46 120,46 120,30 138,30 138,46 152,46 152,62 164,62 164,146 94,146"
+                     fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5" />
+            <rect x="16" y="64" width="14" height="22" fill="#fef08a" />
+            <rect x="56" y="64" width="14" height="22" fill="#fef08a" />
+            <rect x="114" y="72" width="14" height="22" fill="#fef08a" />
+          </g>
+        `
+      },
+      ghent: {
+        id: 'ghent',
+        name: 'Ghent',
+        sky: 'linear-gradient(180deg, #38bdf8 0%, #e0f2fe 60%, #dcfce7 100%)',
+        svg: `
+          <!-- Gravensteen Medieval Stone Castle -->
+          <g transform="translate(120, 142)">
+            <rect x="10" y="32" width="140" height="120" fill="#64748b" stroke="#334155" stroke-width="2" />
+            <rect x="44" y="6" width="72" height="45" fill="#94a3b8" stroke="#334155" stroke-width="2" />
+            <!-- Battlements -->
+            <rect x="10" y="22" width="16" height="12" fill="#475569" />
+            <rect x="38" y="22" width="16" height="12" fill="#475569" />
+            <rect x="106" y="22" width="16" height="12" fill="#475569" />
+            <rect x="134" y="22" width="16" height="12" fill="#475569" />
+            <path d="M64 152 L64 112 A16 16 0 0 1 96 112 L96 152 Z" fill="#1e293b" />
+          </g>
+          <!-- Ghent Three Towers Row -->
+          <g transform="translate(650, 96)">
+            <rect x="0" y="68" width="42" height="130" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+            <polygon points="0,68 21,34 42,68" fill="#475569" />
+            <rect x="56" y="46" width="46" height="152" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" />
+            <polygon points="56,46 79,10 102,46" fill="#f59e0b" />
+            <rect x="116" y="74" width="44" height="124" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+            <polygon points="116,74 138,44 160,74" fill="#475569" />
+          </g>
+        `
+      },
+      antwerp: {
+        id: 'antwerp',
+        name: 'Antwerp',
+        sky: 'linear-gradient(180deg, #0ea5e9 0%, #bae6fd 62%, #f1f5f9 100%)',
+        svg: `
+          <!-- Cathedral of Our Lady Gothic Spire -->
+          <g transform="translate(150, 68)">
+            <rect x="28" y="106" width="60" height="120" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" />
+            <polygon points="36,106 58,10 80,106" fill="#cbd5e1" stroke="#475569" stroke-width="1.5" />
+            <circle cx="58" cy="126" r="10" fill="#0f172a" stroke="#facc15" stroke-width="2" />
+          </g>
+          <!-- Port of Antwerp Container Cranes & MAS Museum -->
+          <g transform="translate(615, 118)">
+            <rect x="0" y="56" width="68" height="120" fill="#991b1b" stroke="#7f1d1d" stroke-width="1.5" />
+            <rect x="8" y="72" width="52" height="12" fill="#e0f2fe" opacity="0.7" />
+            <rect x="8" y="102" width="52" height="12" fill="#e0f2fe" opacity="0.7" />
+            <!-- Port Crane -->
+            <line x1="115" y1="176" x2="115" y2="28" stroke="#dc2626" stroke-width="5" />
+            <line x1="78" y1="42" x2="185" y2="18" stroke="#f59e0b" stroke-width="4" />
+            <line x1="172" y1="21" x2="172" y2="75" stroke="#334155" stroke-width="2" />
+            <rect x="160" y="75" width="24" height="14" fill="#0284c7" />
+          </g>
+        `
+      },
+      liege: {
+        id: 'liege',
+        name: 'Liège',
+        sky: 'linear-gradient(180deg, #38bdf8 0%, #e0f2fe 60%, #bbf7d0 100%)',
+        svg: `
+          <!-- Ardennes Meuse Valley Green Hills -->
+          <path d="M0 294 Q240 165 520 265 T1000 220 L1000 294 Z" fill="#4ade80" opacity="0.55" />
+          <!-- Calatrava Liège-Guillemins White Steel Arch Station -->
+          <g transform="translate(550, 148)">
+            <path d="M10 146 Q155 15 305 146" fill="none" stroke="#f8fafc" stroke-width="9" />
+            <path d="M35 146 Q155 44 280 146" fill="none" stroke="#cbd5e1" stroke-width="5" />
+            <line x1="80" y1="92" x2="80" y2="146" stroke="#e2e8f0" stroke-width="2.5" />
+            <line x1="155" y1="78" x2="155" y2="146" stroke="#e2e8f0" stroke-width="2.5" />
+            <line x1="230" y1="92" x2="230" y2="146" stroke="#e2e8f0" stroke-width="2.5" />
+          </g>
+        `
+      },
+      namur: {
+        id: 'namur',
+        name: 'Namur',
+        sky: 'linear-gradient(180deg, #38bdf8 0%, #dbeafe 60%, #dcfce7 100%)',
+        svg: `
+          <!-- Citadel of Namur Fortress perched atop Rocky Cliff -->
+          <g transform="translate(90, 118)">
+            <polygon points="0,176 45,86 215,74 275,176" fill="#64748b" />
+            <polygon points="45,86 130,68 215,74 195,115 65,115" fill="#475569" />
+            <!-- Citadel Fortress Ramparts -->
+            <rect x="75" y="42" width="115" height="36" fill="#d97706" stroke="#78350f" stroke-width="1.5" />
+            <rect x="115" y="24" width="35" height="22" fill="#f59e0b" />
+            <line x1="132" y1="6" x2="132" y2="24" stroke="#090d16" stroke-width="2.5" />
+            <rect x="132" y="6" width="16" height="10" fill="#facc15" />
+          </g>
+        `
+      }
+    };
+
+    // Scenic Belgian Countryside & Wind Turbines (Mid-Route Transition)
+    const COUNTRYSIDE_SVG = `
+      <path d="M0 294 Q250 195 520 265 T1000 245 L1000 294 Z" fill="#86efac" opacity="0.72" />
+      <g transform="translate(230, 128)">
+        <rect x="23" y="45" width="4" height="120" fill="#f8fafc" />
+        <g transform="translate(25, 45)">
+          <g class="turbine-blades">
+            <line x1="0" y1="0" x2="0" y2="-38" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+            <line x1="0" y1="0" x2="33" y2="19" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+            <line x1="0" y1="0" x2="-33" y2="19" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+          </g>
+        </g>
+        <circle cx="25" cy="45" r="4" fill="#cbd5e1" />
+      </g>
+      <g transform="translate(710, 146)">
+        <rect x="19" y="36" width="3.5" height="108" fill="#f8fafc" />
+        <g transform="translate(20.7, 36)">
+          <g class="turbine-blades">
+            <line x1="0" y1="0" x2="0" y2="-30" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+            <line x1="0" y1="0" x2="26" y2="15" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+            <line x1="0" y1="0" x2="-26" y2="15" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </g>
+        <circle cx="20.7" cy="36" r="3.5" fill="#cbd5e1" />
+      </g>
+    `;
+
+    // 2. REALISTIC INTERCITY ROUTE MATRIX
+    const ROUTE_DATA = {
+      'brussels-bruges': { km: 98, duration: '1h 25m', mins: 85, fare: 14.50, highway: 'Highway E40 West' },
+      'brussels-ghent': { km: 56, duration: '0h 50m', mins: 50, fare: 12.00, highway: 'Highway E40 West' },
+      'brussels-antwerp': { km: 45, duration: '0h 45m', mins: 45, fare: 11.50, highway: 'Highway E19 North' },
+      'brussels-liege': { km: 97, duration: '1h 15m', mins: 75, fare: 14.50, highway: 'Highway E40 East' },
+      'brussels-namur': { km: 64, duration: '0h 55m', mins: 55, fare: 12.50, highway: 'Highway E411 South' },
+      'bruges-ghent': { km: 48, duration: '0h 42m', mins: 42, fare: 11.50, highway: 'Highway E40 East' },
+      'bruges-antwerp': { km: 95, duration: '1h 25m', mins: 85, fare: 15.00, highway: 'Expressway N49 / E34' },
+      'bruges-liege': { km: 192, duration: '2h 25m', mins: 145, fare: 24.50, highway: 'Trans-Belgium E40' },
+      'bruges-namur': { km: 158, duration: '2h 05m', mins: 125, fare: 21.00, highway: 'Highway E40 / E411' },
+      'ghent-antwerp': { km: 59, duration: '0h 52m', mins: 52, fare: 12.00, highway: 'Highway E17 North' },
+      'ghent-liege': { km: 151, duration: '1h 55m', mins: 115, fare: 19.50, highway: 'Highway E40 East' },
+      'ghent-namur': { km: 118, duration: '1h 50m', mins: 110, fare: 17.50, highway: 'Highway E40 / E411' },
+      'antwerp-liege': { km: 124, duration: '1h 35m', mins: 95, fare: 17.50, highway: 'Highway E313 East' },
+      'antwerp-namur': { km: 108, duration: '1h 30m', mins: 90, fare: 16.50, highway: 'Highway E19 / E411' },
+      'liege-namur': { km: 65, duration: '0h 55m', mins: 55, fare: 12.50, highway: 'Meuse Valley E42' }
+    };
+
+    function getRoute(fromId, toId) {
+      return ROUTE_DATA[`${fromId}-${toId}`] || ROUTE_DATA[`${toId}-${fromId}`] || {
+        km: 85, duration: '1h 15m', mins: 75, fare: 14.50, highway: 'Highway E40'
+      };
+    }
+
+    // 3. APPLICATION STATE
+    const state = {
+      fromCity: 'brussels',
+      toCity: 'bruges',
+      passengers: 1,
+      selectedSeats: [],
+      soundOn: true,
+      timeOfDay: 'morning',
+      isRaining: false,
+      isMoving: true,
+      doorOpen: false,
+      currentStep: 1,
+      currentScenery: 'brussels',
+      simTimer: null,
+      exhaustTimer: null
+    };
+
+    // 4. WEB AUDIO API SYNTHESIZER (DUAL-TONE AIR HORN, PNEUMATIC DOOR, UI CHIMES)
+    let audioCtx = null;
+
+    function ensureAudioContext() {
+      if (!state.soundOn) return null;
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playAirHorn() {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      // Realistic Belgian Coach Dual-Trumpet Air Horn (F4 & A4)
+      [349.23, 440.00].forEach(freq => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now);
+
+        // Two-blast "TOOT-TOOT!" envelope
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.005, now + 0.16);
+
+        gain.gain.setValueAtTime(0.001, now + 0.21);
+        gain.gain.linearRampToValueAtTime(0.13, now + 0.24);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.56);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.58);
+      });
+    }
+
+    function playDoorHiss() {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+
+      const bufferSize = ctx.sampleRate * 0.35;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.11));
+      }
+
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1800;
+
+      const gain = ctx.createGain();
+      gain.gain.value = 0.15;
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start();
+    }
+
+    function playClickChime(freq = 640) {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    }
+
+    function toggleAudio() {
+      state.soundOn = !state.soundOn;
+      document.getElementById('soundIcon').textContent = state.soundOn ? '🔊' : '🔇';
+      document.getElementById('soundText').textContent = state.soundOn ? 'Audio On' : 'Muted';
+      if (state.soundOn) playClickChime(780);
+    }
+
+    // 5. STAGE CONTROLS: HONK, DOOR, MOTION, TIME OF DAY, WEATHER
+    function honkHorn() {
+      playAirHorn();
+
+      const coach = document.getElementById('coachRoot');
+      coach.classList.remove('coach-honking');
+      void coach.offsetWidth;
+      coach.classList.add('coach-honking');
+
+      // Bright headlight beam flash
+      const cone = document.getElementById('headlightCone');
+      const baseOp = state.timeOfDay === 'night' ? '0.88' : '0.38';
+      cone.setAttribute('opacity', '1');
+      setTimeout(() => cone.setAttribute('opacity', baseOp), 380);
+
+      // Show comic bubble
+      const bubble = document.getElementById('honkBubble');
+      const destName = BELGIAN_CITIES[state.toCity].name;
+      const lines = [
+        `📯 TOOT-TOOT! Next stop: ${destName}!`,
+        `🇧🇪 HONK-HONK! Belgian Express Coach!`,
+        `📯 BEEP-BEEP! Select your window seat!`
+      ];
+      bubble.textContent = lines[Math.floor(Math.random() * lines.length)];
+      bubble.classList.remove('hidden');
+      clearTimeout(window.honkBubbleTimer);
+      window.honkBubbleTimer = setTimeout(() => bubble.classList.add('hidden'), 2400);
+    }
+
+    function toggleDoor() {
+      state.doorOpen = !state.doorOpen;
+      playDoorHiss();
+
+      const leaf = document.getElementById('slidingDoorLeaf');
+      const label = document.getElementById('doorActionText');
+      if (state.doorOpen) {
+        leaf.style.transform = 'translateX(33px)';
+        label.textContent = 'Close Door';
+        setCoachMotion(false);
+        showToast('🚪 Passenger door open — boarding at station');
+      } else {
+        leaf.style.transform = 'translateX(0px)';
+        label.textContent = 'Toggle Door';
+        setCoachMotion(true, 1.0);
+        showToast('🚪 Door sealed — ready to roll!');
+      }
+    }
+
+    function toggleMotion() {
+      if (state.doorOpen) {
+        toggleDoor();
+        return;
+      }
+      setCoachMotion(!state.isMoving, 1.0);
+    }
+
+    function setCoachMotion(moving, speedMultiplier = 1.0) {
+      state.isMoving = moving;
+      const wheels = [
+        document.getElementById('wheelRearTag'),
+        document.getElementById('wheelRearDrive'),
+        document.getElementById('wheelFront')
+      ];
+      const chassis = document.getElementById('coachBodyBounce');
+      const road = document.getElementById('roadLaneLines');
+      const speedHud = document.getElementById('hudSpeed');
+      const motionIcon = document.getElementById('motionIcon');
+      const motionText = document.getElementById('motionText');
+
+      if (moving) {
+        const wDur = (1.2 / speedMultiplier).toFixed(2) + 's';
+        const rDur = (0.55 / speedMultiplier).toFixed(2) + 's';
+        wheels.forEach(w => {
+          w.classList.remove('wheel-paused');
+          w.style.setProperty('--wheel-speed', wDur);
+        });
+        chassis.classList.remove('chassis-paused');
+        road.classList.remove('road-paused');
+        road.style.setProperty('--road-speed', rDur);
+
+        speedHud.textContent = `${Math.round(85 * speedMultiplier)} km/h`;
+        motionIcon.textContent = '⏸️';
+        motionText.textContent = 'Pause';
+      } else {
+        wheels.forEach(w => w.classList.add('wheel-paused'));
+        chassis.classList.add('chassis-paused');
+        road.classList.add('road-paused');
+
+        speedHud.textContent = '0 km/h';
+        motionIcon.textContent = '▶️';
+        motionText.textContent = 'Resume';
+      }
+    }
+
+    function setTimeOfDay(mode) {
+      state.timeOfDay = mode;
+      ['morning', 'golden', 'night'].forEach(m => {
+        document.getElementById(`tod-${m}`).classList.toggle('active', m === mode);
+      });
+
+      const stars = document.getElementById('starsLayer');
+      const sunDisc = document.getElementById('sunDisc');
+      const sunGlow = document.getElementById('sunGlow');
+      const cone = document.getElementById('headlightCone');
+
+      if (mode === 'night') {
+        stars.setAttribute('opacity', '0.95');
+        sunDisc.setAttribute('fill', '#f8fafc');
+        sunGlow.setAttribute('opacity', '0.25');
+        cone.setAttribute('opacity', '0.88');
+      } else if (mode === 'golden') {
+        stars.setAttribute('opacity', '0');
+        sunDisc.setAttribute('fill', '#fb923c');
+        sunGlow.setAttribute('opacity', '0.85');
+        cone.setAttribute('opacity', '0.52');
+      } else {
+        stars.setAttribute('opacity', '0');
+        sunDisc.setAttribute('fill', '#fef08a');
+        sunGlow.setAttribute('opacity', '0.95');
+        cone.setAttribute('opacity', '0.38');
+      }
+      applySkyGradient();
+    }
+
+    function applySkyGradient() {
+      const vp = document.getElementById('scenicViewport');
+      if (state.timeOfDay === 'night') {
+        vp.style.background = 'linear-gradient(180deg, #020617 0%, #0f172a 62%, #1e293b 100%)';
+      } else if (state.timeOfDay === 'golden') {
+        vp.style.background = 'linear-gradient(180deg, #7c2d12 0%, #f97316 48%, #fde047 100%)';
+      } else if (state.isRaining) {
+        vp.style.background = 'linear-gradient(180deg, #475569 0%, #94a3b8 60%, #cbd5e1 100%)';
+      } else if (state.currentScenery === 'countryside') {
+        vp.style.background = 'linear-gradient(180deg, #7dd3fc 0%, #e0f2fe 60%, #dcfce7 100%)';
+      } else {
+        const city = BELGIAN_CITIES[state.currentScenery] || BELGIAN_CITIES.brussels;
+        vp.style.background = city.sky;
+      }
+    }
+
+    function toggleWeather() {
+      state.isRaining = !state.isRaining;
+      const rainLayer = document.getElementById('rainLayer');
+      const wiper = document.getElementById('windshieldWiper');
+      const icon = document.getElementById('weatherIcon');
+      const text = document.getElementById('weatherText');
+
+      if (state.isRaining) {
+        icon.textContent = '🌧️';
+        text.textContent = 'Belgian Drizzle';
+        wiper.classList.add('wiper-sweeping');
+        wiper.setAttribute('opacity', '0.95');
+
+        let streaks = '';
+        for (let i = 0; i < 40; i++) {
+          const x = Math.floor(Math.random() * 1020);
+          const delay = (Math.random() * 0.75).toFixed(2);
+          streaks += `<line x1="${x}" y1="-15" x2="${x - 8}" y2="10" stroke="#bae6fd" stroke-width="1.6" class="rain-line" style="animation-delay:${delay}s" />`;
+        }
+        rainLayer.innerHTML = streaks;
+        showToast('🌧️ Belgian Drizzle enabled — windshield wipers active!');
+      } else {
+        icon.textContent = '⛅';
+        text.textContent = 'Clear Sky';
+        wiper.classList.remove('wiper-sweeping');
+        wiper.setAttribute('opacity', '0.45');
+        rainLayer.innerHTML = '';
+        showToast('⛅ Clear skies restored!');
+      }
+      applySkyGradient();
+    }
+
+    function setScenery(sceneId) {
+      state.currentScenery = sceneId;
+      const layer = document.getElementById('citySkylineLayer');
+      layer.style.opacity = '0';
+
+      setTimeout(() => {
+        if (sceneId === 'countryside') {
+          layer.innerHTML = COUNTRYSIDE_SVG;
+          document.getElementById('hudScenery').textContent = 'COUNTRYSIDE';
+        } else {
+          const city = BELGIAN_CITIES[sceneId];
+          if (city) {
+            layer.innerHTML = city.svg;
+            document.getElementById('hudScenery').textContent = city.name.toUpperCase();
+          }
+        }
+        applySkyGradient();
+        layer.style.opacity = '1';
+      }, 180);
+    }
+
+    function spawnExhaustSmoke() {
+      if (!state.isMoving) return;
+      const layer = document.getElementById('exhaustLayer');
+      if (!layer) return;
+      const puff = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      puff.setAttribute('cx', '232');
+      puff.setAttribute('cy', '302');
+      puff.setAttribute('r', '7');
+      puff.setAttribute('fill', '#cbd5e1');
+      puff.setAttribute('class', 'exhaust-smoke');
+      layer.appendChild(puff);
+      setTimeout(() => {
+        if (puff.parentNode) puff.parentNode.removeChild(puff);
+      }, 900);
+    }
+
+    // 6. ROUTE SELECTION & 3-PHASE JOURNEY SIMULATION
+    function populateCityDropdowns() {
+      const fromSel = document.getElementById('fromCitySelect');
+      const toSel = document.getElementById('toCitySelect');
+      const cities = Object.values(BELGIAN_CITIES);
+
+      fromSel.innerHTML = cities.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      toSel.innerHTML = cities.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+      fromSel.value = state.fromCity;
+      toSel.value = state.toCity;
+      syncCityConstraints();
+    }
+
+    function syncCityConstraints() {
+      const fromSel = document.getElementById('fromCitySelect');
+      const toSel = document.getElementById('toCitySelect');
+
+      Array.from(toSel.options).forEach(opt => {
+        opt.disabled = (opt.value === state.fromCity);
+      });
+      Array.from(fromSel.options).forEach(opt => {
+        opt.disabled = (opt.value === state.toCity);
+      });
+
+      const fromCity = BELGIAN_CITIES[state.fromCity];
+      const toCity = BELGIAN_CITIES[state.toCity];
+      const route = getRoute(state.fromCity, state.toCity);
+
+      document.getElementById('metricDistance').textContent = `${route.km} km`;
+      document.getElementById('metricDuration').textContent = route.duration;
+      document.getElementById('metricFare').textContent = `€${route.fare.toFixed(2)}`;
+
+      document.getElementById('progFromLabel').textContent = `📍 Departure: ${fromCity.name}`;
+      document.getElementById('progHighwayLabel').textContent = route.highway;
+      document.getElementById('progToLabel').textContent = `🏁 Arrival: ${toCity.name}`;
+      document.getElementById('ledDestText').textContent = toCity.name.toUpperCase();
+      document.getElementById('stageStatusLabel').textContent = `READY AT ${fromCity.name.toUpperCase()} TERMINAL`;
+
+      updateAllPrices();
+    }
+
+    function handleRouteChange(changedSide) {
+      const fromSel = document.getElementById('fromCitySelect');
+      const toSel = document.getElementById('toCitySelect');
+
+      if (fromSel.value === toSel.value) {
+        const fallback = Object.keys(BELGIAN_CITIES).find(id => id !== fromSel.value);
+        if (changedSide === 'from') toSel.value = fallback;
+        else fromSel.value = fallback;
+      }
+
+      state.fromCity = fromSel.value;
+      state.toCity = toSel.value;
+      clearInterval(state.simTimer);
+      document.getElementById('journeyProgressBar').style.width = '0%';
+      document.getElementById('hudClock').textContent = '0h 00m';
+      setScenery(state.fromCity);
+      syncCityConstraints();
+      playClickChime(580);
+    }
+
+    function swapCities() {
+      const temp = state.fromCity;
+      state.fromCity = state.toCity;
+      state.toCity = temp;
+      document.getElementById('fromCitySelect').value = state.fromCity;
+      document.getElementById('toCitySelect').value = state.toCity;
+      clearInterval(state.simTimer);
+      document.getElementById('journeyProgressBar').style.width = '0%';
+      document.getElementById('hudClock').textContent = '0h 00m';
+      setScenery(state.fromCity);
+      syncCityConstraints();
+      playClickChime(700);
+    }
+
+    function handlePassengerChange() {
+      state.passengers = parseInt(document.getElementById('passengerCountSelect').value, 10) || 1;
+      if (state.selectedSeats.length > state.passengers) {
+        state.selectedSeats = state.selectedSeats.slice(0, state.passengers);
+      }
+      renderSeatGrid();
+      updateAllPrices();
+    }
+
+    function simulateJourney() {
+      clearInterval(state.simTimer);
+      if (state.doorOpen) toggleDoor();
+      setCoachMotion(true, 1.5);
+      playClickChime(523);
+
+      const fromCity = BELGIAN_CITIES[state.fromCity];
+      const toCity = BELGIAN_CITIES[state.toCity];
+      const route = getRoute(state.fromCity, state.toCity);
+      const bar = document.getElementById('journeyProgressBar');
+      const statusLabel = document.getElementById('stageStatusLabel');
+      const clockHud = document.getElementById('hudClock');
+      const simBtnText = document.getElementById('simBtnText');
+
+      let pct = 2;
+      let phase = 'departure';
+      setScenery(state.fromCity);
+      statusLabel.textContent = `DEPARTING ${fromCity.name.toUpperCase()} • ${route.highway.toUpperCase()}`;
+      simBtnText.textContent = 'Simulating...';
+
+      state.simTimer = setInterval(() => {
+        pct += 3.5;
+        const clamped = Math.min(pct, 100);
+        bar.style.width = `${clamped}%`;
+
+        const elapsedMins = Math.round((clamped / 100) * route.mins);
+        const h = Math.floor(elapsedMins / 60);
+        const m = String(elapsedMins % 60).padStart(2, '0');
+        clockHud.textContent = `${h}h ${m}m`;
+
+        if (clamped >= 30 && clamped < 68 && phase !== 'countryside') {
+          phase = 'countryside';
+          setScenery('countryside');
+          statusLabel.textContent = `CRUISING BELGIAN COUNTRYSIDE • ${route.km} KM ROUTE`;
+        } else if (clamped >= 68 && phase !== 'arrival') {
+          phase = 'arrival';
+          setScenery(state.toCity);
+          statusLabel.textContent = `APPROACHING ${toCity.name.toUpperCase()} CENTRAL`;
+        }
+
+        if (clamped >= 100) {
+          clearInterval(state.simTimer);
+          setCoachMotion(true, 1.0);
+          statusLabel.textContent = `ARRIVED AT ${toCity.name.toUpperCase()} TERMINAL`;
+          simBtnText.textContent = 'Replay Journey';
+          playClickChime(820);
+        }
+      }, 135);
+    }
+
+    // 7. INTERACTIVE COACH SEAT FLOORPLAN (10 ROWS × 4 SEATS = 40 SEATS)
+    const CABIN_ROWS = [
+      { row: 1, tier: 'vip', fee: 6, tag: 'VIP FRONT', occupied: ['1B'] },
+      { row: 2, tier: 'vip', fee: 6, tag: 'VIP FRONT', occupied: ['2D'] },
+      { row: 3, tier: 'standard', fee: 0, tag: '', occupied: ['3A'] },
+      { row: 4, tier: 'standard', fee: 0, tag: '', occupied: ['4C'] },
+      { row: 5, tier: 'legroom', fee: 4, tag: 'XL TABLE', occupied: ['5B'] },
+      { row: 6, tier: 'legroom', fee: 4, tag: 'XL EXIT', occupied: [] },
+      { row: 7, tier: 'standard', fee: 0, tag: '', occupied: ['7D'] },
+      { row: 8, tier: 'standard', fee: 0, tag: '', occupied: ['8A', '8B'] },
+      { row: 9, tier: 'standard', fee: 0, tag: '', occupied: ['9C'] },
+      { row: 10, tier: 'standard', fee: 0, tag: '', occupied: ['10D'] }
+    ];
+
+    function renderSeatGrid() {
+      const grid = document.getElementById('coachSeatGrid');
+      const leftCols = ['A', 'B'];
+      const rightCols = ['C', 'D'];
+
+      grid.innerHTML = CABIN_ROWS.map(r => {
+        const makeSeat = (col) => {
+          const seatId = `${r.row}${col}`;
+          const isOccupied = r.occupied.includes(seatId);
+          const isSelected = state.selectedSeats.some(s => s.id === seatId);
+
+          let cls = 'seat-btn tier-standard';
+          if (r.tier === 'vip') cls = 'seat-btn tier-vip';
+          if (r.tier === 'legroom') cls = 'seat-btn tier-legroom';
+          if (isOccupied) cls += ' occupied';
+          if (isSelected) cls += ' selected';
+
+          const subText = isOccupied ? 'BUSY' : (isSelected ? '✓ YOURS' : (r.fee > 0 ? `+€${r.fee}` : 'FREE'));
+          return `
+            <button type="button" class="${cls}" ${isOccupied ? 'disabled' : `onclick="toggleSeat('${seatId}', '${r.tier}', ${r.fee})"`}>
+              <span>${seatId}</span>
+              <small>${subText}</small>
+            </button>
+          `;
+        };
+
+        return `
+          <div class="seat-row">
+            ${leftCols.map(makeSeat).join('')}
+            <div class="row-aisle-tag">
+              ROW ${r.row}
+              ${r.tag ? `<strong>${r.tag}</strong>` : ''}
+            </div>
+            ${rightCols.map(makeSeat).join('')}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('seatBadgeCounter').textContent = `${state.selectedSeats.length} / ${state.passengers} Selected`;
+      updateCoachWindowPassengers();
+    }
+
+    function toggleSeat(seatId, tier, fee) {
+      const idx = state.selectedSeats.findIndex(s => s.id === seatId);
+      if (idx >= 0) {
+        state.selectedSeats.splice(idx, 1);
+        playClickChime(460);
+      } else {
+        if (state.selectedSeats.length >= state.passengers) {
+          if (state.passengers === 1) {
+            state.selectedSeats = [{ id: seatId, tier, fee }];
+          } else {
+            showToast(`⚠️ You selected ${state.passengers} passengers. Deselect a seat first or increase passengers.`);
+            return;
+          }
+        } else {
+          state.selectedSeats.push({ id: seatId, tier, fee });
+        }
+        playClickChime(720);
+      }
+      renderSeatGrid();
+      updateAllPrices();
+    }
+
+    function updateCoachWindowPassengers() {
+      const layer = document.getElementById('windowPassengersLayer');
+      if (!layer) return;
+
+      const windowPositions = [614, 535, 452, 369];
+      let svg = `
+        <circle cx="289" cy="180" r="9" fill="#94a3b8" opacity="0.45" />
+        <path d="M274 210 Q289 190 304 210" fill="#94a3b8" opacity="0.45" />
+      `;
+
+      state.selectedSeats.forEach((seat, idx) => {
+        const cx = windowPositions[idx % windowPositions.length];
+        svg += `
+          <circle cx="${cx}" cy="177" r="10" fill="#facc15" />
+          <path d="M${cx - 14} 210 Q${cx} 188 ${cx + 14} 210" fill="#facc15" />
+          <rect x="${cx - 14}" y="152" width="28" height="13" rx="4" fill="#090d16" />
+          <text x="${cx}" y="162" text-anchor="middle" fill="#facc15" font-family="monospace" font-size="8.5" font-weight="800">${seat.id}</text>
+        `;
+      });
+
+      layer.innerHTML = svg;
+    }
+
+    // 8. STEP NAVIGATION, TERMINAL BOARDING & CHECKOUT
+    function setTerminalBoardingMode(active) {
+      const rearHazard = document.getElementById('rearHazardLight');
+      const frontHazard = document.getElementById('frontHazardLight');
+      const bay1 = document.getElementById('bayDoor1');
+      const bay2 = document.getElementById('bayDoor2');
+      const suitcases = document.getElementById('luggageSuitcases');
+
+      if (active) {
+        setScenery(state.toCity);
+        setCoachMotion(false);
+        rearHazard.classList.add('hazard-blink');
+        frontHazard.classList.add('hazard-blink');
+        bay1.style.transform = 'translateY(-24px) scaleY(0.35)';
+        bay2.style.transform = 'translateY(-24px) scaleY(0.35)';
+        suitcases.setAttribute('opacity', '1');
+        document.getElementById('stageStatusLabel').textContent =
+          `BOARDING BAY • ${BELGIAN_CITIES[state.toCity].name.toUpperCase()} TERMINAL`;
+      } else {
+        rearHazard.classList.remove('hazard-blink');
+        frontHazard.classList.remove('hazard-blink');
+        bay1.style.transform = 'translateY(0) scaleY(1)';
+        bay2.style.transform = 'translateY(0) scaleY(1)';
+        suitcases.setAttribute('opacity', '0');
+      }
+    }
+
+    function goToStep(stepNum) {
+      state.currentStep = stepNum;
+      [1, 2, 3, 4].forEach(n => {
+        const tab = document.getElementById(`tab-step-${n}`);
+        const panel = document.getElementById(`panel-step-${n}`);
+        tab.classList.toggle('active', n === stepNum);
+        tab.classList.toggle('completed', n < stepNum);
+        panel.classList.toggle('active', n === stepNum);
+      });
+
+      if (stepNum === 3) {
+        setTerminalBoardingMode(true);
+      } else if (stepNum === 1 || stepNum === 2) {
+        setTerminalBoardingMode(false);
+        if (!state.doorOpen && !state.isMoving) setCoachMotion(true, 1.0);
+      }
+      updateAllPrices();
+    }
+
+    function proceedToCheckout() {
+      // Auto-assign standard seats if user skipped picking manually
+      while (state.selectedSeats.length < state.passengers) {
+        const autoCandidates = ['3B', '4A', '7B', '9A'];
+        const nextSeat = autoCandidates.find(id => !state.selectedSeats.some(s => s.id === id)) || '10A';
+        state.selectedSeats.push({ id: nextSeat, tier: 'standard', fee: 0 });
+      }
+      renderSeatGrid();
+      goToStep(3);
+      playClickChime(660);
+    }
+
+    function updateAllPrices() {
+      const route = getRoute(state.fromCity, state.toCity);
+      const baseTotal = route.fare * state.passengers;
+      const seatFees = state.selectedSeats.reduce((sum, s) => sum + s.fee, 0);
+
+      let addonTotal = 0;
+      const waffleEl = document.getElementById('addonWaffle');
+      const bikeEl = document.getElementById('addonBike');
+      if (waffleEl && waffleEl.checked) addonTotal += 4.50;
+      if (bikeEl && bikeEl.checked) addonTotal += 5.00;
+
+      const grandTotal = baseTotal + seatFees + addonTotal;
+
+      document.getElementById('selectedSeatsSummary').textContent =
+        state.selectedSeats.length > 0
+          ? state.selectedSeats.map(s => `${s.id} (+€${s.fee})`).join(', ')
+          : 'Auto-assigned at checkout (€0)';
+
+      document.getElementById('step2TotalDisplay').textContent = `€${(baseTotal + seatFees).toFixed(2)}`;
+      document.getElementById('summaryBaseLabel').textContent = `Base Tickets (${state.passengers} × €${route.fare.toFixed(2)})`;
+      document.getElementById('summaryBaseVal').textContent = `€${baseTotal.toFixed(2)}`;
+      document.getElementById('summarySeatVal').textContent = `€${seatFees.toFixed(2)}`;
+      document.getElementById('summaryAddonVal').textContent = `€${addonTotal.toFixed(2)}`;
+      document.getElementById('summaryTotalVal').textContent = `€${grandTotal.toFixed(2)}`;
+      document.getElementById('confirmPayBtnText').textContent = `Confirm & Pay €${grandTotal.toFixed(2)}`;
+    }
+
+    // 9. PAYMENT CONFIRMATION, CONFETTI CELEBRATION & DIGITAL TICKET
+    function launchBelgianConfetti() {
+      const layer = document.getElementById('confettiLayer');
+      if (!layer) return;
+      const colors = ['#090d16', '#facc15', '#dc2626'];
+      let html = '';
+      for (let i = 0; i < 48; i++) {
+        const x = Math.floor(Math.random() * 960) + 20;
+        const color = colors[i % colors.length];
+        const delay = (Math.random() * 0.45).toFixed(2);
+        html += `<rect x="${x}" y="-15" width="9" height="14" rx="2" fill="${color}" class="confetti-rect" style="animation-delay:${delay}s" />`;
+      }
+      layer.innerHTML = html;
+      setTimeout(() => { layer.innerHTML = ''; }, 2800);
+    }
+
+    function confirmAndPay() {
+      const fromCity = BELGIAN_CITIES[state.fromCity];
+      const toCity = BELGIAN_CITIES[state.toCity];
+      const route = getRoute(state.fromCity, state.toCity);
+      const passengerName = document.getElementById('passengerNameInput').value.trim() || 'Belgian Traveler';
+      const travelDate = document.getElementById('travelDateInput').value;
+      const travelTime = document.getElementById('travelTimeSelect').value;
+      const totalStr = document.getElementById('summaryTotalVal').textContent;
+
+      document.getElementById('ticketFromCity').textContent = fromCity.name;
+      document.getElementById('ticketToCity').textContent = toCity.name;
+      document.getElementById('ticketDuration').textContent = `${route.duration} (${route.km} km)`;
+      document.getElementById('ticketPassenger').textContent = passengerName;
+      document.getElementById('ticketDateTime').textContent = `${travelDate} • ${travelTime}`;
+      document.getElementById('ticketSeats').textContent = state.selectedSeats.map(s => s.id).join(', ');
+      document.getElementById('ticketPaid').textContent = totalStr;
+      document.getElementById('ticketRefCode').textContent = `BE-${Math.floor(10000 + Math.random() * 90000)}`;
+
+      const tab4 = document.getElementById('tab-step-4');
+      tab4.disabled = false;
+
+      setTerminalBoardingMode(false);
+      goToStep(4);
+
+      honkHorn();
+      launchBelgianConfetti();
+      setCoachMotion(true, 1.55);
+      document.getElementById('journeyProgressBar').style.width = '100%';
+      document.getElementById('stageStatusLabel').textContent = `CONFIRMED! DEPARTING FOR ${toCity.name.toUpperCase()}`;
+    }
+
+    function resetForNewTrip() {
+      state.selectedSeats = [];
+      document.getElementById('addonWaffle').checked = false;
+      document.getElementById('addonBike').checked = false;
+      document.getElementById('tab-step-4').disabled = true;
+      document.getElementById('journeyProgressBar').style.width = '0%';
+      document.getElementById('hudClock').textContent = '0h 00m';
+      setScenery(state.fromCity);
+      setCoachMotion(true, 1.0);
+      renderSeatGrid();
+      goToStep(1);
+    }
+
+    // 10. MODAL & TOAST HELPERS
+    function openDeployModal() {
+      document.getElementById('deployModal').classList.add('open');
+      playClickChime(740);
+    }
+
+    function closeDeployModal() {
+      document.getElementById('deployModal').classList.remove('open');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // 11. KEYBOARD SHORTCUT ('H' FOR HORN) & INITIALIZATION
+    window.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'h' && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        honkHorn();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+      document.getElementById('travelDateInput').value = tomorrow;
+
+      populateCityDropdowns();
+      setScenery(state.fromCity);
+      renderSeatGrid();
+      updateAllPrices();
+
+      state.exhaustTimer = setInterval(spawnExhaustSmoke, 650);
+    });
+  </script>
+</body>
+</html>
