@@ -193,6 +193,35 @@
       gap: 6px;
     }
 
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--slate-600);
+      letter-spacing: 0.02em;
+    }
+
+    .lang-btn:hover {
+      color: var(--navy-900);
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--navy-900);
+      box-shadow: var(--shadow-xs);
+    }
+
     .btn-tickets {
       padding: 8px 14px;
       border-radius: var(--radius-md);
@@ -431,13 +460,13 @@
     }
 
     @keyframes wiperSweep {
-      0%, 100% { transform: rotate(-22deg); }
-      50% { transform: rotate(22deg); }
+      0%, 100% { transform: rotate(-16deg); }
+      50% { transform: rotate(16deg); }
     }
 
     .wiper-active {
-      transform-origin: 572px 175px;
-      animation: wiperSweep 0.65s ease-in-out infinite;
+      transform-origin: 682px 185px;
+      animation: wiperSweep 2.2s ease-in-out infinite;
     }
 
     @keyframes lightRain {
@@ -446,7 +475,208 @@
     }
 
     .rain-drop {
-      animation: lightRain 0.75s linear infinite;
+      animation: lightRain 0.85s linear infinite;
+    }
+
+    @keyframes gentleSnow {
+      0% { transform: translate(0, -10px); opacity: 0.85; }
+      50% { transform: translate(12px, 115px); opacity: 0.75; }
+      100% { transform: translate(-8px, 245px); opacity: 0.15; }
+    }
+
+    .snow-flake {
+      animation: gentleSnow 3.8s ease-in-out infinite;
+    }
+
+    @keyframes autumnLeaf {
+      0% { transform: translate(0, -10px) rotate(0deg); opacity: 0.85; }
+      50% { transform: translate(-26px, 115px) rotate(160deg); opacity: 0.75; }
+      100% { transform: translate(14px, 245px) rotate(320deg); opacity: 0.15; }
+    }
+
+    .autumn-leaf {
+      animation: autumnLeaf 4.6s ease-in-out infinite;
+    }
+
+    @keyframes fairyTwinkle {
+      0%, 100% { opacity: 0.95; }
+      50% { opacity: 0.35; }
+    }
+
+    .fairy-bulb {
+      animation: fairyTwinkle 2.4s ease-in-out infinite;
+    }
+
+    /* ==========================================================================
+       SUB-PAGES & MULTI-VIEW ROUTING STYLES
+       ========================================================================== */
+    .subpage-section {
+      display: none;
+      padding: 32px 0 56px;
+    }
+
+    .subpage-section.active {
+      display: block;
+    }
+
+    .breadcrumb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .breadcrumb-trail {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+
+    .breadcrumb-trail button {
+      color: var(--blue-700);
+      font-weight: 700;
+    }
+
+    .breadcrumb-trail button:hover {
+      text-decoration: underline;
+    }
+
+    .subpage-header {
+      margin-bottom: 24px;
+    }
+
+    .subpage-header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .subpage-header p {
+      font-size: 0.95rem;
+      color: var(--slate-600);
+      max-width: 720px;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: var(--bg-muted);
+      color: var(--slate-600);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--navy-900);
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .info-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .info-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .info-panel h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .info-panel p {
+      font-size: 0.85rem;
+      color: var(--slate-600);
+      line-height: 1.55;
+    }
+
+    .prose-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prose-card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin: 20px 0 8px;
+    }
+
+    .prose-card h2:first-child {
+      margin-top: 0;
+    }
+
+    .prose-card p, .prose-card li {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+
+    .prose-card ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    .season-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--blue-50);
+      color: var(--blue-700);
+      border: 1px solid #bfdbfe;
     }
 
     /* ==========================================================================
@@ -1453,7 +1683,7 @@
        ======================================================================== -->
   <header class="top-nav">
     <div class="container nav-row">
-      <a href="#bookingWorkspace" class="brand-logo">
+      <a href="#/" class="brand-logo" onclick="navigateTo('/', event)">
         <span class="brand-mark" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="13" rx="3" />
@@ -1466,20 +1696,25 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#bookingWorkspace">Routes &amp; Timetables</a>
-        <a href="#onboardSection">Onboard Experience</a>
-        <a href="#corridorsSection">Popular Corridors</a>
-        <a href="#footerHelp">Help</a>
+        <a href="#/routes" onclick="navigateTo('/routes', event)" data-i18n="navRoutes">Routes &amp; Timetables</a>
+        <a href="#/fleet" onclick="navigateTo('/fleet', event)" data-i18n="navFleet">Our Fleet</a>
+        <a href="#/stations" onclick="navigateTo('/stations', event)" data-i18n="navStations">Stations</a>
+        <a href="#/contact" onclick="navigateTo('/contact', event)" data-i18n="navHelp">Help &amp; Support</a>
       </nav>
 
       <div class="nav-right">
-        <span class="locale-pill">EN &bull; EUR &euro;</span>
-        <button type="button" class="btn-tickets" onclick="jumpToTickets()">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="lang-en" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-btn" id="lang-nl" onclick="setLanguage('nl')">NL</button>
+          <button type="button" class="lang-btn" id="lang-fr" onclick="setLanguage('fr')">FR</button>
+        </div>
+        <span class="locale-pill">EUR &euro;</span>
+        <button type="button" class="btn-tickets" onclick="navigateTo('/manage-booking')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
             <path d="M13 5v2M13 17v2M13 11v2" />
           </svg>
-          <span>My Tickets</span>
+          <span data-i18n="navMyTickets">My Tickets</span>
         </button>
       </div>
     </div>
@@ -1494,9 +1729,12 @@
         <!-- Live Route Telemetry Readout -->
         <div class="route-status-card">
           <div>
-            <div class="live-indicator">
-              <span class="live-dot"></span>
-              <span id="bannerStatusTag">Departure Terminal &bull; Brussels</span>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:2px;">
+              <div class="live-indicator">
+                <span class="live-dot"></span>
+                <span id="bannerStatusTag">Departure Terminal &bull; Brussels</span>
+              </div>
+              <span class="season-pill" id="seasonLiveBadge">Winter &bull; Live Belgium</span>
             </div>
             <div class="route-readout" id="bannerRouteTitle">Brussels &rarr; Bruges (98 km)</div>
             <div class="route-meta-sub" id="bannerRouteSub">Highway E40 West &bull; Elapsed: 0h 00m / 1h 25m</div>
@@ -1506,12 +1744,12 @@
         <!-- Subtle Environmental & Coach Interactive Controls -->
         <div class="banner-controls">
           <div class="ctrl-seg" role="group" aria-label="Time of Day">
-            <button type="button" class="ctrl-btn active" id="tod-day" onclick="setTimeOfDay('day')">Day</button>
-            <button type="button" class="ctrl-btn" id="tod-dusk" onclick="setTimeOfDay('dusk')">Dusk</button>
-            <button type="button" class="ctrl-btn" id="tod-night" onclick="setTimeOfDay('night')">Night</button>
+            <button type="button" class="ctrl-btn active" id="tod-day" onclick="setTimeOfDay('day', true)" data-i18n="ctrlDay">Day</button>
+            <button type="button" class="ctrl-btn" id="tod-dusk" onclick="setTimeOfDay('dusk', true)" data-i18n="ctrlDusk">Dusk</button>
+            <button type="button" class="ctrl-btn" id="tod-night" onclick="setTimeOfDay('night', true)" data-i18n="ctrlNight">Night</button>
           </div>
           <div class="ctrl-divider"></div>
-          <button type="button" class="ctrl-btn" id="weatherToggleBtn" onclick="toggleWeather()">
+          <button type="button" class="ctrl-btn" id="weatherToggleBtn" onclick="toggleWeather(true)">
             <span id="weatherLabel">Clear</span>
           </button>
           <div class="ctrl-divider"></div>
@@ -1520,7 +1758,7 @@
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
             </svg>
-            <span>Test Horn</span>
+            <span data-i18n="ctrlHorn">Test Horn</span>
           </button>
         </div>
       </div>
@@ -1540,7 +1778,7 @@
           <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0.9" />
         </linearGradient>
         <linearGradient id="headlightBeam" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#fef08a" stop-opacity="0.75" />
+          <stop offset="0%" stop-color="#fef08a" stop-opacity="0.78" />
           <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
         </linearGradient>
       </defs>
@@ -1556,6 +1794,9 @@
 
       <!-- Muted Architectural Skyline Layer -->
       <g id="skylineLayer" style="transition: opacity 0.35s ease;"></g>
+
+      <!-- Seasonal Foliage & Festive Overlay Layer -->
+      <g id="seasonalPropsLayer"></g>
 
       <!-- Clean Highway Guardrail & Road Surface -->
       <rect x="0" y="206" width="1200" height="4" fill="#cbd5e1" />
@@ -1574,8 +1815,8 @@
       <g id="coachGroup" onclick="triggerCoachHorn()" style="cursor: pointer;" title="Click coach to sound horn">
         <g id="coachChassis" class="coach-suspension">
 
-          <!-- Subtle Headlight Beam -->
-          <polygon id="headlightCone" points="697,204 795,188 795,222 697,213" fill="url(#headlightBeam)" opacity="0.22" />
+          <!-- Subtle Headlight Beam (OFF during Day, ON during Dusk/Night) -->
+          <polygon id="headlightCone" points="697,204 805,186 805,222 697,213" fill="url(#headlightBeam)" opacity="0" />
 
           <!-- Roof Climate Pod -->
           <rect x="545" y="150" width="64" height="5" rx="2.5" fill="#334155" />
@@ -1605,8 +1846,14 @@
           <rect x="654" y="156" width="34" height="6" rx="1.5" fill="#090d16" />
           <text id="coachLedText" x="671" y="160.5" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="4.3" font-weight="700">BRUGES</text>
 
-          <!-- Windshield Wiper (Sweeps in Light Rain) -->
-          <line id="coachWiper" x1="680" y1="184" x2="690" y2="164" stroke="#e2e8f0" stroke-width="1.4" stroke-linecap="round" opacity="0.4" />
+          <!-- Gentle Windshield Wiper (Visible & Sweeping Only in Rain/Snow) -->
+          <line id="coachWiper" x1="682" y1="185" x2="689" y2="167" stroke="#e2e8f0" stroke-width="1.3" stroke-linecap="round" opacity="0" />
+
+          <!-- Subtle Christmas Grille Wreath (Visible Only in Christmas Season) -->
+          <g id="christmasCoachWreath" opacity="0" transform="translate(694, 198)">
+            <circle cx="0" cy="0" r="4" fill="none" stroke="#16a34a" stroke-width="2" />
+            <circle cx="0" cy="-3.5" r="1.2" fill="#dc2626" />
+          </g>
 
           <!-- Underfloor Luggage Bay (Opens during Step 3 Terminal Boarding) -->
           <rect x="572" y="198" width="58" height="15" rx="2" fill="#090d16" stroke="#475569" stroke-width="0.9" />
@@ -1627,9 +1874,9 @@
             </g>
           </g>
 
-          <!-- Headlight, Taillight & Hazard Indicators -->
-          <rect x="695" y="204" width="4" height="6" rx="1" fill="#fef08a" />
-          <rect x="503" y="202" width="3" height="8" rx="1" fill="#ef4444" />
+          <!-- Headlight Bulb (Unlit slate lens during Day, warm LED glow at Dusk/Night), Taillight & Hazard Indicators -->
+          <rect id="headlightLens" x="695" y="204" width="4" height="6" rx="1" fill="#64748b" />
+          <rect id="taillightLens" x="503" y="202" width="3" height="8" rx="1" fill="#7f1d1d" />
           <circle id="hazardRear" cx="507" cy="199" r="2.2" fill="#f59e0b" opacity="0.2" />
           <circle id="hazardFront" cx="696" cy="199" r="2.2" fill="#f59e0b" opacity="0.2" />
 
@@ -1661,7 +1908,7 @@
         </g>
       </g>
 
-      <!-- Subtle Rain Layer -->
+      <!-- Subtle Precipitation / Seasonal Particle Layer (Rain, Snow, or Autumn Leaves) -->
       <g id="rainLayer" pointer-events="none"></g>
     </svg>
 
@@ -1672,8 +1919,9 @@
   </section>
 
   <!-- ========================================================================
-       3. MAIN FULL-WIDTH BOOKING WORKSPACE (65% LEFT / 35% RIGHT STICKY)
+       3. MAIN FULL-WIDTH BOOKING WORKSPACE (HOME VIEW '#/')
        ======================================================================== -->
+  <div id="homePageContainer">
   <main class="workspace-section" id="bookingWorkspace">
     <div class="container workspace-grid">
 
@@ -1683,19 +1931,19 @@
         <div class="stepper-header" role="tablist">
           <button type="button" class="step-item active" id="stepTab1" onclick="goToStep(1)">
             <span class="step-circle">1</span>
-            <span class="step-label-text">Route &amp; Schedule</span>
+            <span class="step-label-text" data-i18n="step1">Route &amp; Schedule</span>
           </button>
           <button type="button" class="step-item" id="stepTab2" onclick="goToStep(2)">
             <span class="step-circle">2</span>
-            <span class="step-label-text">Seat Selection</span>
+            <span class="step-label-text" data-i18n="step2">Seat Selection</span>
           </button>
           <button type="button" class="step-item" id="stepTab3" onclick="goToStep(3)">
             <span class="step-circle">3</span>
-            <span class="step-label-text">Passenger &amp; Extras</span>
+            <span class="step-label-text" data-i18n="step3">Passenger &amp; Extras</span>
           </button>
           <button type="button" class="step-item" id="stepTab4" onclick="goToStep(4)" disabled>
             <span class="step-circle">4</span>
-            <span class="step-label-text">E-Ticket</span>
+            <span class="step-label-text" data-i18n="step4">E-Ticket</span>
           </button>
         </div>
 
@@ -1704,62 +1952,62 @@
                STEP 1: ROUTE & SCHEDULE SELECTION
                ============================================================== -->
           <div class="step-pane active" id="stepPane1">
-            <h1 class="pane-title">Book Intercity Coach Tickets in Belgium</h1>
-            <p class="pane-desc">Select your departure and destination cities to view live schedules, fares, and simulate your route.</p>
+            <h1 class="pane-title" data-i18n="heroTitle">Book Intercity Coach Tickets in Belgium</h1>
+            <p class="pane-desc" data-i18n="heroSubtitle">Select your departure and destination cities to view live schedules, fares, and simulate your route.</p>
 
             <div class="search-bar-grid">
               <div class="field">
-                <label for="fromSelect">From</label>
+                <label for="fromSelect" data-i18n="labelFrom">From</label>
                 <select id="fromSelect" class="input-control" onchange="onCityChanged('from')"></select>
               </div>
 
               <button type="button" class="btn-swap" onclick="swapRoutes()" title="Swap cities">&rlarr;</button>
 
               <div class="field">
-                <label for="toSelect">To</label>
+                <label for="toSelect" data-i18n="labelTo">To</label>
                 <select id="toSelect" class="input-control" onchange="onCityChanged('to')"></select>
               </div>
             </div>
 
             <div class="form-row-3">
               <div class="field">
-                <label for="dateInput">Departure Date</label>
+                <label for="dateInput" data-i18n="labelDate">Departure Date</label>
                 <input type="date" id="dateInput" class="input-control" onchange="updateSummary()" />
               </div>
               <div class="field">
-                <label for="paxSelect">Passengers</label>
+                <label for="paxSelect" data-i18n="labelPassengers">Passengers</label>
                 <select id="paxSelect" class="input-control" onchange="onPassengerCountChanged()">
-                  <option value="1">1 Adult</option>
-                  <option value="2">2 Adults</option>
-                  <option value="3">3 Adults</option>
-                  <option value="4">4 Adults</option>
+                  <option value="1" data-i18n="adult1">1 Adult</option>
+                  <option value="2" data-i18n="adult2">2 Adults</option>
+                  <option value="3" data-i18n="adult3">3 Adults</option>
+                  <option value="4" data-i18n="adult4">4 Adults</option>
                 </select>
               </div>
               <div class="field">
-                <label for="coachClassSelect">Fare Type</label>
+                <label for="coachClassSelect" data-i18n="labelFareType">Fare Type</label>
                 <select id="coachClassSelect" class="input-control" onchange="updateSummary()">
-                  <option value="standard">Standard Flex</option>
-                  <option value="business">Priority Direct</option>
+                  <option value="standard" data-i18n="fareStandard">Standard Flex</option>
+                  <option value="business" data-i18n="fareBusiness">Priority Direct</option>
                 </select>
               </div>
             </div>
 
             <div class="schedule-header">
-              <h3>Available Departures (<span id="schedRouteHeading">Brussels &rarr; Bruges</span>)</h3>
+              <h3><span data-i18n="availDepartures">Available Departures</span> (<span id="schedRouteHeading">Brussels &rarr; Bruges</span>)</h3>
               <button type="button" class="sim-link-btn" onclick="runRouteSimulation()">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                   <polygon points="5 3 19 12 5 21 5 3" />
                 </svg>
-                <span id="simButtonLabel">Simulate Route Journey</span>
+                <span id="simButtonLabel" data-i18n="btnSimulate">Simulate Route Journey</span>
               </button>
             </div>
 
             <div class="schedule-list" id="scheduleList"></div>
 
             <div class="wizard-actions">
-              <span style="font-size:0.78rem; color:var(--slate-500);">All coaches include 1 carry-on + 1 hold bag</span>
+              <span style="font-size:0.78rem; color:var(--slate-500);" data-i18n="baggageNote">All coaches include 1 carry-on + 1 hold bag</span>
               <button type="button" class="btn-primary" onclick="goToStep(2)">
-                <span>Continue to Seat Selection</span>
+                <span data-i18n="btnContinueSeats">Continue to Seat Selection</span>
                 <span>&rarr;</span>
               </button>
             </div>
@@ -1770,32 +2018,32 @@
                ============================================================== -->
           <div class="step-pane" id="stepPane2">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:4px;">
-              <h2 class="pane-title">Select Your Seat on Board</h2>
+              <h2 class="pane-title" data-i18n="seatTitle">Select Your Seat on Board</h2>
               <span id="seatCounterPill" style="font-size:0.78rem; font-weight:700; color:var(--blue-700); background:var(--blue-50); padding:4px 10px; border-radius:999px;">0 of 1 selected</span>
             </div>
-            <p class="pane-desc">Click any available seat on the coach floorplan. Reserved seats illuminate in the coach windows above.</p>
+            <p class="pane-desc" data-i18n="seatSubtitle">Click any available seat on the coach floorplan. Reserved seats illuminate in the coach windows above.</p>
 
             <div class="seat-legend-bar">
-              <div class="legend-chip"><span class="chip-box vip"></span> Front Panorama Row 1 (+&euro;6.00)</div>
-              <div class="legend-chip"><span class="chip-box legroom"></span> Extra Legroom / Table (+&euro;4.00)</div>
-              <div class="legend-chip"><span class="chip-box"></span> Standard (&euro;0.00)</div>
-              <div class="legend-chip"><span class="chip-box selected"></span> Selected</div>
-              <div class="legend-chip"><span class="chip-box occupied"></span> Occupied</div>
+              <div class="legend-chip"><span class="chip-box vip"></span> <span data-i18n="legendVip">Front Panorama Row 1 (+&euro;6.00)</span></div>
+              <div class="legend-chip"><span class="chip-box legroom"></span> <span data-i18n="legendLegroom">Extra Legroom / Table (+&euro;4.00)</span></div>
+              <div class="legend-chip"><span class="chip-box"></span> <span data-i18n="legendStandard">Standard (&euro;0.00)</span></div>
+              <div class="legend-chip"><span class="chip-box selected"></span> <span data-i18n="legendSelected">Selected</span></div>
+              <div class="legend-chip"><span class="chip-box occupied"></span> <span data-i18n="legendOccupied">Occupied</span></div>
             </div>
 
             <div class="coach-blueprint">
               <div class="blueprint-front">
-                <span>Driver Cockpit</span>
-                <span>Front Windshield</span>
-                <span>Entry Door</span>
+                <span data-i18n="bpDriver">Driver Cockpit</span>
+                <span data-i18n="bpWindshield">Front Windshield</span>
+                <span data-i18n="bpDoor">Entry Door</span>
               </div>
               <div id="seatBlueprintRows"></div>
             </div>
 
             <div class="wizard-actions">
-              <button type="button" class="btn-outline" onclick="goToStep(1)">&larr; Back to Schedule</button>
+              <button type="button" class="btn-outline" onclick="goToStep(1)" data-i18n="btnBackSchedule">&larr; Back to Schedule</button>
               <button type="button" class="btn-primary" onclick="advanceToStep3()">
-                <span>Continue to Passenger &amp; Extras</span>
+                <span data-i18n="btnContinueExtras">Continue to Passenger &amp; Extras</span>
                 <span>&rarr;</span>
               </button>
             </div>
@@ -1805,47 +2053,47 @@
                STEP 3: PASSENGER DETAILS, EXTRAS & TERMINAL BOARDING
                ============================================================== -->
           <div class="step-pane" id="stepPane3">
-            <h2 class="pane-title">Passenger Details &amp; Payment</h2>
-            <p class="pane-desc">Enter traveler information and choose optional journey extras.</p>
+            <h2 class="pane-title" data-i18n="paxTitle">Passenger Details &amp; Payment</h2>
+            <p class="pane-desc" data-i18n="paxSubtitle">Enter traveler information and choose optional journey extras.</p>
 
             <div class="terminal-status-banner">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10" />
                 <polyline points="12 6 12 12 16 14" />
               </svg>
-              <span>Coach docked at departure bay &mdash; hazard lights active and underfloor luggage bay open for boarding.</span>
+              <span data-i18n="terminalBanner">Coach docked at departure bay &mdash; hazard lights active and underfloor luggage bay open for boarding.</span>
             </div>
 
             <div class="form-row-2">
               <div class="field">
-                <label for="paxFirstName">First Name</label>
+                <label for="paxFirstName" data-i18n="labelFirstName">First Name</label>
                 <input type="text" id="paxFirstName" class="input-control" value="Thomas" oninput="updateSummary()" />
               </div>
               <div class="field">
-                <label for="paxLastName">Last Name</label>
+                <label for="paxLastName" data-i18n="labelLastName">Last Name</label>
                 <input type="text" id="paxLastName" class="input-control" value="Vandenberghe" oninput="updateSummary()" />
               </div>
             </div>
 
             <div class="form-row-2">
               <div class="field">
-                <label for="paxEmail">Email for E-Ticket</label>
+                <label for="paxEmail" data-i18n="labelEmail">Email for E-Ticket</label>
                 <input type="email" id="paxEmail" class="input-control" value="t.vandenberghe@belgium.be" />
               </div>
               <div class="field">
-                <label for="paxPhone">Mobile Number (SMS Alerts)</label>
+                <label for="paxPhone" data-i18n="labelPhone">Mobile Number (SMS Alerts)</label>
                 <input type="tel" id="paxPhone" class="input-control" value="+32 470 12 34 56" />
               </div>
             </div>
 
-            <h3 style="font-size:0.88rem; font-weight:700; margin:18px 0 10px;">Optional Travel Extras</h3>
+            <h3 style="font-size:0.88rem; font-weight:700; margin:18px 0 10px;" data-i18n="extrasHeading">Optional Travel Extras</h3>
 
             <label class="extra-option">
               <div class="extra-left">
                 <input type="checkbox" id="extraLuggage" onchange="updateSummary()" />
                 <div>
-                  <span class="extra-title">Additional Hold Suitcase (up to 23 kg)</span>
-                  <span class="extra-sub">Stored securely in the underfloor luggage compartment</span>
+                  <span class="extra-title" data-i18n="extraBagTitle">Additional Hold Suitcase (up to 23 kg)</span>
+                  <span class="extra-sub" data-i18n="extraBagSub">Stored securely in the underfloor luggage compartment</span>
                 </div>
               </div>
               <strong style="font-size:0.88rem;">+&euro;5.00</strong>
@@ -1855,14 +2103,14 @@
               <div class="extra-left">
                 <input type="checkbox" id="extraFlex" onchange="updateSummary()" />
                 <div>
-                  <span class="extra-title">Flexible Cancellation &amp; Rebooking Protection</span>
-                  <span class="extra-sub">Free departure changes up to 15 minutes before boarding</span>
+                  <span class="extra-title" data-i18n="extraFlexTitle">Flexible Cancellation &amp; Rebooking Protection</span>
+                  <span class="extra-sub" data-i18n="extraFlexSub">Free departure changes up to 15 minutes before boarding</span>
                 </div>
               </div>
               <strong style="font-size:0.88rem;">+&euro;3.50</strong>
             </label>
 
-            <h3 style="font-size:0.88rem; font-weight:700; margin:18px 0 10px;">Payment Method</h3>
+            <h3 style="font-size:0.88rem; font-weight:700; margin:18px 0 10px;" data-i18n="paymentHeading">Payment Method</h3>
             <div class="payment-methods">
               <button type="button" class="pay-method-btn active" id="pay-bancontact" onclick="selectPaymentMethod('bancontact')">Bancontact</button>
               <button type="button" class="pay-method-btn" id="pay-card" onclick="selectPaymentMethod('card')">Visa / Mastercard</button>
@@ -1870,9 +2118,9 @@
             </div>
 
             <div class="wizard-actions">
-              <button type="button" class="btn-outline" onclick="goToStep(2)">&larr; Back to Seats</button>
+              <button type="button" class="btn-outline" onclick="goToStep(2)" data-i18n="btnBackSeats">&larr; Back to Seats</button>
               <button type="button" class="btn-emerald" id="payNowBtn" onclick="completeBooking()">
-                <span>Confirm &amp; Pay</span>
+                <span data-i18n="btnConfirmPay">Confirm &amp; Pay</span>
                 <span id="payNowAmount">&euro;14.50</span>
               </button>
             </div>
@@ -1882,31 +2130,31 @@
                STEP 4: CONFIRMED DIGITAL E-TICKET BOARDING PASS
                ============================================================== -->
           <div class="step-pane" id="stepPane4">
-            <h2 class="pane-title">Booking Confirmed &mdash; Digital Boarding Pass</h2>
-            <p class="pane-desc">Your e-ticket is ready. Present the QR code below when boarding at the coach front door.</p>
+            <h2 class="pane-title" data-i18n="ticketHeading">Booking Confirmed &mdash; Digital Boarding Pass</h2>
+            <p class="pane-desc" data-i18n="ticketSubheading">Your e-ticket is ready. Present the QR code below when boarding at the coach front door.</p>
 
             <div class="eticket-card">
               <div class="eticket-top">
                 <div>
                   <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:#94a3b8; display:block;">BelgiCoach Intercity Express</span>
-                  <strong style="font-size:1rem;">Official Mobile E-Ticket</strong>
+                  <strong style="font-size:1rem;" data-i18n="officialTicket">Official Mobile E-Ticket</strong>
                 </div>
-                <span style="background:var(--emerald-600); color:#ffffff; font-size:0.72rem; font-weight:700; padding:4px 10px; border-radius:999px;">CONFIRMED</span>
+                <span style="background:var(--emerald-600); color:#ffffff; font-size:0.72rem; font-weight:700; padding:4px 10px; border-radius:999px;" data-i18n="statusConfirmed">CONFIRMED</span>
               </div>
 
               <div class="eticket-body">
                 <div class="eticket-route">
                   <div>
-                    <span style="font-size:0.7rem; color:var(--slate-500); display:block;">DEPARTURE</span>
+                    <span style="font-size:0.7rem; color:var(--slate-500); display:block;" data-i18n="labelDeparture">DEPARTURE</span>
                     <div class="eticket-city" id="ticketFrom">Brussels</div>
                     <strong style="font-size:0.86rem; color:var(--blue-700);" id="ticketDepTime">11:15</strong>
                   </div>
                   <div style="text-align:center; color:var(--slate-500); font-size:0.78rem;">
                     <div style="font-weight:700; color:var(--navy-900);" id="ticketDuration">1h 25m</div>
-                    <div>Direct Express</div>
+                    <div data-i18n="directExpress">Direct Express</div>
                   </div>
                   <div style="text-align:right;">
-                    <span style="font-size:0.7rem; color:var(--slate-500); display:block;">ARRIVAL</span>
+                    <span style="font-size:0.7rem; color:var(--slate-500); display:block;" data-i18n="labelArrival">ARRIVAL</span>
                     <div class="eticket-city" id="ticketTo">Bruges</div>
                     <strong style="font-size:0.86rem; color:var(--blue-700);" id="ticketArrTime">12:40</strong>
                   </div>
@@ -1914,33 +2162,33 @@
 
                 <div class="eticket-meta-grid">
                   <div>
-                    <span>Lead Passenger</span>
+                    <span data-i18n="leadPassenger">Lead Passenger</span>
                     <strong id="ticketPaxName">Thomas Vandenberghe</strong>
                   </div>
                   <div>
-                    <span>Travel Date</span>
+                    <span data-i18n="travelDate">Travel Date</span>
                     <strong id="ticketDate">2026-12-04</strong>
                   </div>
                   <div>
-                    <span>Platform / Bay</span>
+                    <span data-i18n="platformBay">Platform / Bay</span>
                     <strong id="ticketBay">Bay 4 &bull; Central Coach Station</strong>
                   </div>
                   <div>
-                    <span>Reserved Seat(s)</span>
+                    <span data-i18n="reservedSeats">Reserved Seat(s)</span>
                     <strong id="ticketSeats" style="color:var(--blue-700);">1A</strong>
                   </div>
                   <div>
-                    <span>Booking Reference</span>
+                    <span data-i18n="bookingRef">Booking Reference</span>
                     <strong id="ticketRef" style="font-family:var(--font-mono);">BC-482910</strong>
                   </div>
                   <div>
-                    <span>Total Paid (VAT Incl.)</span>
+                    <span data-i18n="totalPaid">Total Paid (VAT Incl.)</span>
                     <strong id="ticketTotal">&euro;20.50</strong>
                   </div>
                 </div>
 
                 <div class="eticket-footer">
-                  <div style="font-size:0.78rem; color:var(--slate-500);">
+                  <div style="font-size:0.78rem; color:var(--slate-500);" data-i18n="ticketFooterNote">
                     Doors close 5 minutes prior to departure.<br />
                     Free 5G Wi-Fi Network: <strong>BelgiCoach_Express</strong>
                   </div>
@@ -1966,8 +2214,8 @@
             </div>
 
             <div class="wizard-actions">
-              <button type="button" class="btn-outline" onclick="triggerCoachHorn()">Sound Departure Horn</button>
-              <button type="button" class="btn-primary" onclick="startNewBooking()">Book Another Trip</button>
+              <button type="button" class="btn-outline" onclick="triggerCoachHorn()" data-i18n="btnSoundHorn">Sound Departure Horn</button>
+              <button type="button" class="btn-primary" onclick="startNewBooking()" data-i18n="btnBookAnother">Book Another Trip</button>
             </div>
           </div>
         </div>
@@ -1976,8 +2224,8 @@
       <!-- RIGHT STICKY COLUMN (35%): TRIP SUMMARY & FARE BREAKDOWN -->
       <aside class="card summary-card" aria-label="Trip Summary and Fare Breakdown">
         <div class="summary-title">
-          <span>Trip Summary</span>
-          <span style="font-size:0.74rem; font-weight:600; color:var(--emerald-600);">Direct Service</span>
+          <span data-i18n="summaryTitle">Trip Summary</span>
+          <span style="font-size:0.74rem; font-weight:600; color:var(--emerald-600);" data-i18n="directService">Direct Service</span>
         </div>
 
         <div class="summary-route-box">
@@ -2000,19 +2248,19 @@
             <strong id="sumSeatPrice">&euro;0.00</strong>
           </div>
           <div class="fare-row">
-            <span>Travel Extras</span>
+            <span data-i18n="travelExtras">Travel Extras</span>
             <strong id="sumExtrasPrice">&euro;0.00</strong>
           </div>
           <div class="fare-row">
-            <span>Booking &amp; Service Fee</span>
-            <strong style="color:var(--emerald-600);">Free</strong>
+            <span data-i18n="serviceFee">Booking &amp; Service Fee</span>
+            <strong style="color:var(--emerald-600);" data-i18n="freeLabel">Free</strong>
           </div>
         </div>
 
         <div class="fare-total-row">
           <div class="fare-total-label">
-            <strong>Total Fare</strong>
-            <span>Includes 6% Belgian passenger VAT</span>
+            <strong data-i18n="totalFare">Total Fare</strong>
+            <span data-i18n="vatNote">Includes 6% Belgian passenger VAT</span>
           </div>
           <div class="fare-total-amount" id="sumGrandTotal">&euro;14.50</div>
         </div>
@@ -2021,7 +2269,7 @@
           Continue to Seat Selection
         </button>
 
-        <div style="margin-top:14px; font-size:0.75rem; color:var(--slate-500); text-align:center;">
+        <div style="margin-top:14px; font-size:0.75rem; color:var(--slate-500); text-align:center;" data-i18n="instantDelivery">
           Instant e-ticket delivery &bull; No printing required
         </div>
       </aside>
@@ -2034,77 +2282,11 @@
   <section class="content-band" id="corridorsSection">
     <div class="container">
       <div class="band-header">
-        <h2>Popular Belgian Intercity Corridors</h2>
-        <p>Click any direct intercity corridor below to load live timetables and simulate the route.</p>
+        <h2 data-i18n="corridorsTitle">Popular Belgian Intercity Corridors</h2>
+        <p data-i18n="corridorsSub">Click any direct intercity corridor below to load live timetables and simulate the route.</p>
       </div>
 
-      <div class="corridors-grid">
-        <div class="corridor-card" onclick="quickSelectCorridor('brussels', 'bruges')">
-          <div>
-            <div class="corridor-route">Brussels &rarr; Bruges</div>
-            <div class="corridor-meta">98 km &bull; 1h 25m &bull; Up to 18 daily departures</div>
-          </div>
-          <div class="corridor-price">
-            <span>from</span>
-            <strong>&euro;9.90</strong>
-          </div>
-        </div>
-
-        <div class="corridor-card" onclick="quickSelectCorridor('antwerp', 'ghent')">
-          <div>
-            <div class="corridor-route">Antwerp &rarr; Ghent</div>
-            <div class="corridor-meta">59 km &bull; 0h 52m &bull; Up to 24 daily departures</div>
-          </div>
-          <div class="corridor-price">
-            <span>from</span>
-            <strong>&euro;7.50</strong>
-          </div>
-        </div>
-
-        <div class="corridor-card" onclick="quickSelectCorridor('brussels', 'liege')">
-          <div>
-            <div class="corridor-route">Brussels &rarr; Li&egrave;ge</div>
-            <div class="corridor-meta">97 km &bull; 1h 15m &bull; Up to 16 daily departures</div>
-          </div>
-          <div class="corridor-price">
-            <span>from</span>
-            <strong>&euro;11.50</strong>
-          </div>
-        </div>
-
-        <div class="corridor-card" onclick="quickSelectCorridor('ghent', 'bruges')">
-          <div>
-            <div class="corridor-route">Ghent &rarr; Bruges</div>
-            <div class="corridor-meta">48 km &bull; 0h 42m &bull; Up to 20 daily departures</div>
-          </div>
-          <div class="corridor-price">
-            <span>from</span>
-            <strong>&euro;6.90</strong>
-          </div>
-        </div>
-
-        <div class="corridor-card" onclick="quickSelectCorridor('brussels', 'namur')">
-          <div>
-            <div class="corridor-route">Brussels &rarr; Namur</div>
-            <div class="corridor-meta">64 km &bull; 0h 55m &bull; Up to 14 daily departures</div>
-          </div>
-          <div class="corridor-price">
-            <span>from</span>
-            <strong>&euro;8.50</strong>
-          </div>
-        </div>
-
-        <div class="corridor-card" onclick="quickSelectCorridor('antwerp', 'bruges')">
-          <div>
-            <div class="corridor-route">Antwerp &rarr; Bruges</div>
-            <div class="corridor-meta">95 km &bull; 1h 25m &bull; Up to 12 daily departures</div>
-          </div>
-          <div class="corridor-price">
-            <span>from</span>
-            <strong>&euro;10.90</strong>
-          </div>
-        </div>
-      </div>
+      <div class="corridors-grid" id="corridorsGrid"></div>
     </div>
   </section>
 
@@ -2114,8 +2296,8 @@
   <section class="content-band slate-band" id="onboardSection">
     <div class="container">
       <div class="band-header">
-        <h2>Included Onboard Every Coach</h2>
-        <p>Modern Euro-6 touring coaches designed for comfortable city-to-city travel across Belgium.</p>
+        <h2 data-i18n="amenitiesTitle">Included Onboard Every Coach</h2>
+        <p data-i18n="amenitiesSub">Modern Euro-6 touring coaches designed for comfortable city-to-city travel across Belgium.</p>
       </div>
 
       <div class="amenities-grid">
@@ -2128,8 +2310,8 @@
               <line x1="12" y1="20" x2="12.01" y2="20" />
             </svg>
           </div>
-          <h3>High-Speed 5G Wi-Fi</h3>
-          <p>Complimentary unlimited connectivity across Flanders, Brussels, and Wallonia.</p>
+          <h3 data-i18n="am1Title">High-Speed 5G Wi-Fi</h3>
+          <p data-i18n="am1Desc">Complimentary unlimited connectivity across Flanders, Brussels, and Wallonia.</p>
         </div>
 
         <div class="amenity-item">
@@ -2138,8 +2320,8 @@
               <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
             </svg>
           </div>
-          <h3>At-Seat USB-C &amp; Power</h3>
-          <p>Every seat pair includes 230V European sockets and fast-charging USB-C ports.</p>
+          <h3 data-i18n="am2Title">At-Seat USB-C &amp; Power</h3>
+          <p data-i18n="am2Desc">Every seat pair includes 230V European sockets and fast-charging USB-C ports.</p>
         </div>
 
         <div class="amenity-item">
@@ -2150,8 +2332,8 @@
               <path d="M5 18v2M19 18v2" />
             </svg>
           </div>
-          <h3>Extra Legroom &amp; Recline</h3>
-          <p>Ergonomic leather-trimmed seats with adjustable footrests and folding tray tables.</p>
+          <h3 data-i18n="am3Title">Extra Legroom &amp; Recline</h3>
+          <p data-i18n="am3Desc">Ergonomic leather-trimmed seats with adjustable footrests and folding tray tables.</p>
         </div>
 
         <div class="amenity-item">
@@ -2161,73 +2343,489 @@
               <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z" />
             </svg>
           </div>
-          <h3>Real-Time GPS Tracking</h3>
-          <p>Live arrival telemetry and instant platform updates sent straight to your phone.</p>
+          <h3 data-i18n="am4Title">Real-Time GPS Tracking</h3>
+          <p data-i18n="am4Desc">Live arrival telemetry and instant platform updates sent straight to your phone.</p>
         </div>
       </div>
     </div>
   </section>
+  </div>
 
   <!-- ========================================================================
-       6. CORPORATE FOOTER
+       5B. DYNAMIC SUB-PAGES CONTAINER (HASH ROUTED VIEWS)
+       ======================================================================== -->
+  <section class="subpage-section" id="subPageContainer" aria-live="polite">
+    <div class="container">
+      <div class="breadcrumb-bar">
+        <div class="breadcrumb-trail">
+          <button type="button" onclick="navigateTo('/')">BelgiCoach</button>
+          <span>/</span>
+          <span id="subPageBreadcrumb">Page</span>
+        </div>
+        <button type="button" class="btn-outline" onclick="navigateTo('/')" data-i18n="backToBooking">&larr; Back to Ticket Booking</button>
+      </div>
+      <div id="subPageContent"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. CORPORATE FOOTER (ALL LINKS ROUTE TO FULL DEDICATED VIEWS)
        ======================================================================== -->
   <footer class="site-footer" id="footerHelp">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
           <div style="font-size:1.15rem; font-weight:800; color:#ffffff; margin-bottom:8px;">BelgiCoach</div>
-          <p style="color:#94a3b8; line-height:1.55;">
+          <p style="color:#94a3b8; line-height:1.55;" data-i18n="footerTagline">
             Direct, sustainable intercity coach connections linking Brussels, Bruges, Ghent, Antwerp, Li&egrave;ge, and Namur.
           </p>
         </div>
 
         <div class="footer-col">
-          <h4>Destinations</h4>
+          <h4 data-i18n="footerCol1">Network &amp; Fleet</h4>
           <ul>
-            <li><a href="#bookingWorkspace" onclick="quickSelectCorridor('brussels','bruges')">Brussels Central</a></li>
-            <li><a href="#bookingWorkspace" onclick="quickSelectCorridor('bruges','ghent')">Bruges Station</a></li>
-            <li><a href="#bookingWorkspace" onclick="quickSelectCorridor('ghent','antwerp')">Ghent Sint-Pieters</a></li>
-            <li><a href="#bookingWorkspace" onclick="quickSelectCorridor('antwerp','liege')">Antwerp &amp; Li&egrave;ge</a></li>
+            <li><a href="#/routes" onclick="navigateTo('/routes', event)" data-i18n="linkRoutes">All Timetables &amp; Corridors</a></li>
+            <li><a href="#/stations" onclick="navigateTo('/stations', event)" data-i18n="linkStations">Stations &amp; Boarding Bays</a></li>
+            <li><a href="#/fleet" onclick="navigateTo('/fleet', event)" data-i18n="linkFleet">Our Euro-6 &amp; Electric Fleet</a></li>
+            <li><a href="#/sustainability" onclick="navigateTo('/sustainability', event)" data-i18n="linkGreen">Green Travel &amp; CO₂ Report</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Customer Service</h4>
+          <h4 data-i18n="footerCol2">Customer Service</h4>
           <ul>
-            <li><a href="#bookingWorkspace" onclick="jumpToTickets()">Manage My Booking</a></li>
-            <li><a href="#onboardSection">Luggage Allowance</a></li>
-            <li><a href="#onboardSection">Accessibility &amp; Assistance</a></li>
-            <li><a href="#footerHelp">24/7 Belgian Support: +32 2 555 01 90</a></li>
+            <li><a href="#/manage-booking" onclick="navigateTo('/manage-booking', event)" data-i18n="linkManage">Manage My Booking</a></li>
+            <li><a href="#/luggage-policy" onclick="navigateTo('/luggage-policy', event)" data-i18n="linkLuggage">Luggage &amp; Bike Allowance</a></li>
+            <li><a href="#/accessibility" onclick="navigateTo('/accessibility', event)" data-i18n="linkAccess">Accessibility &amp; Assistance</a></li>
+            <li><a href="#/contact" onclick="navigateTo('/contact', event)" data-i18n="linkContact">24/7 Belgian Support Center</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Company &amp; Legal</h4>
+          <h4 data-i18n="footerCol3">Company &amp; Legal</h4>
           <ul>
-            <li><a href="#footerHelp">About BelgiCoach NV/SA</a></li>
-            <li><a href="#footerHelp">Passenger Rights (EU 181/2011)</a></li>
-            <li><a href="#footerHelp">Privacy &amp; Cookie Policy</a></li>
-            <li><a href="#footerHelp">Terms of Carriage</a></li>
+            <li><a href="#/about" onclick="navigateTo('/about', event)" data-i18n="linkAbout">About BelgiCoach NV/SA</a></li>
+            <li><a href="#/passenger-rights" onclick="navigateTo('/passenger-rights', event)" data-i18n="linkRights">Passenger Rights (EU 181/2011)</a></li>
+            <li><a href="#/privacy" onclick="navigateTo('/privacy', event)" data-i18n="linkPrivacy">Privacy &amp; GDPR Policy</a></li>
+            <li><a href="#/terms" onclick="navigateTo('/terms', event)" data-i18n="linkTerms">Terms of Carriage</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; 2026 BelgiCoach NV/SA &bull; Registered in Brussels, Belgium</span>
-        <span>All fares in EUR (&euro;) including Belgian VAT</span>
+        <span data-i18n="footerVat">All fares in EUR (&euro;) including Belgian VAT</span>
       </div>
     </div>
   </footer>
 
   <!-- ========================================================================
-       JAVASCRIPT APPLICATION LOGIC & WEB AUDIO ENGINE
+       JAVASCRIPT APPLICATION LOGIC, I18N, LIVE WEATHER & SUB-PAGE ROUTER
        ======================================================================== -->
   <script>
-    // 1. MUTED ARCHITECTURAL SKYLINE ILLUSTRATIONS FOR 6 BELGIAN CITIES
+    // 0. FULL TRILINGUAL DICTIONARY (EN / NL / FR)
+    const I18N = {
+      en: {
+        navRoutes: 'Routes & Timetables',
+        navFleet: 'Our Fleet',
+        navStations: 'Stations',
+        navHelp: 'Help & Support',
+        navMyTickets: 'My Tickets',
+        ctrlDay: 'Day',
+        ctrlDusk: 'Dusk',
+        ctrlNight: 'Night',
+        ctrlHorn: 'Test Horn',
+        weatherClear: 'Clear',
+        weatherRain: 'Rain',
+        weatherSnow: 'Snow',
+        seasonChristmas: 'Christmas Season',
+        seasonWinter: 'Winter',
+        seasonAutumn: 'Autumn',
+        seasonSpringSummer: 'Spring / Summer',
+        liveBelgium: 'Live Belgium',
+        step1: 'Route & Schedule',
+        step2: 'Seat Selection',
+        step3: 'Passenger & Extras',
+        step4: 'E-Ticket',
+        heroTitle: 'Book Intercity Coach Tickets in Belgium',
+        heroSubtitle: 'Select your departure and destination cities to view live schedules, fares, and simulate your route.',
+        labelFrom: 'From',
+        labelTo: 'To',
+        labelDate: 'Departure Date',
+        labelPassengers: 'Passengers',
+        labelFareType: 'Fare Type',
+        adult1: '1 Adult',
+        adult2: '2 Adults',
+        adult3: '3 Adults',
+        adult4: '4 Adults',
+        fareStandard: 'Standard Flex',
+        fareBusiness: 'Priority Direct',
+        availDepartures: 'Available Departures',
+        btnSimulate: 'Simulate Route Journey',
+        btnSimulating: 'Simulating Route...',
+        btnReplaySim: 'Replay Route Simulation',
+        baggageNote: 'All coaches include 1 carry-on + 1 hold bag',
+        btnContinueSeats: 'Continue to Seat Selection',
+        seatTitle: 'Select Your Seat on Board',
+        seatSubtitle: 'Click any available seat on the coach floorplan. Reserved seats illuminate in the coach windows above.',
+        legendVip: 'Front Panorama Row 1 (+€6.00)',
+        legendLegroom: 'Extra Legroom / Table (+€4.00)',
+        legendStandard: 'Standard (€0.00)',
+        legendSelected: 'Selected',
+        legendOccupied: 'Occupied',
+        bpDriver: 'Driver Cockpit',
+        bpWindshield: 'Front Windshield',
+        bpDoor: 'Entry Door',
+        btnBackSchedule: '← Back to Schedule',
+        btnContinueExtras: 'Continue to Passenger & Extras',
+        paxTitle: 'Passenger Details & Payment',
+        paxSubtitle: 'Enter traveler information and choose optional journey extras.',
+        terminalBanner: 'Coach docked at departure bay — hazard lights active and underfloor luggage bay open for boarding.',
+        labelFirstName: 'First Name',
+        labelLastName: 'Last Name',
+        labelEmail: 'Email for E-Ticket',
+        labelPhone: 'Mobile Number (SMS Alerts)',
+        extrasHeading: 'Optional Travel Extras',
+        extraBagTitle: 'Additional Hold Suitcase (up to 23 kg)',
+        extraBagSub: 'Stored securely in the underfloor luggage compartment',
+        extraFlexTitle: 'Flexible Cancellation & Rebooking Protection',
+        extraFlexSub: 'Free departure changes up to 15 minutes before boarding',
+        paymentHeading: 'Payment Method',
+        btnBackSeats: '← Back to Seats',
+        btnConfirmPay: 'Confirm & Pay',
+        ticketHeading: 'Booking Confirmed — Digital Boarding Pass',
+        ticketSubheading: 'Your e-ticket is ready. Present the QR code below when boarding at the coach front door.',
+        officialTicket: 'Official Mobile E-Ticket',
+        statusConfirmed: 'CONFIRMED',
+        labelDeparture: 'DEPARTURE',
+        labelArrival: 'ARRIVAL',
+        directExpress: 'Direct Express',
+        leadPassenger: 'Lead Passenger',
+        travelDate: 'Travel Date',
+        platformBay: 'Platform / Bay',
+        reservedSeats: 'Reserved Seat(s)',
+        bookingRef: 'Booking Reference',
+        totalPaid: 'Total Paid (VAT Incl.)',
+        ticketFooterNote: 'Doors close 5 minutes prior to departure.<br />Free 5G Wi-Fi Network: <strong>BelgiCoach_Express</strong>',
+        btnSoundHorn: 'Sound Departure Horn',
+        btnBookAnother: 'Book Another Trip',
+        summaryTitle: 'Trip Summary',
+        directService: 'Direct Service',
+        travelExtras: 'Travel Extras',
+        serviceFee: 'Booking & Service Fee',
+        freeLabel: 'Free',
+        totalFare: 'Total Fare',
+        vatNote: 'Includes 6% Belgian passenger VAT',
+        instantDelivery: 'Instant e-ticket delivery • No printing required',
+        corridorsTitle: 'Popular Belgian Intercity Corridors',
+        corridorsSub: 'Click any direct intercity corridor below to load live timetables and simulate the route.',
+        amenitiesTitle: 'Included Onboard Every Coach',
+        amenitiesSub: 'Modern Euro-6 touring coaches designed for comfortable city-to-city travel across Belgium.',
+        am1Title: 'High-Speed 5G Wi-Fi',
+        am1Desc: 'Complimentary unlimited connectivity across Flanders, Brussels, and Wallonia.',
+        am2Title: 'At-Seat USB-C & Power',
+        am2Desc: 'Every seat pair includes 230V European sockets and fast-charging USB-C ports.',
+        am3Title: 'Extra Legroom & Recline',
+        am3Desc: 'Ergonomic leather-trimmed seats with adjustable footrests and folding tray tables.',
+        am4Title: 'Real-Time GPS Tracking',
+        am4Desc: 'Live arrival telemetry and instant platform updates sent straight to your phone.',
+        backToBooking: '← Back to Ticket Booking',
+        footerTagline: 'Direct, sustainable intercity coach connections linking Brussels, Bruges, Ghent, Antwerp, Liège, and Namur.',
+        footerCol1: 'Network & Fleet',
+        footerCol2: 'Customer Service',
+        footerCol3: 'Company & Legal',
+        linkRoutes: 'All Timetables & Corridors',
+        linkStations: 'Stations & Boarding Bays',
+        linkFleet: 'Our Euro-6 & Electric Fleet',
+        linkGreen: 'Green Travel & CO₂ Report',
+        linkManage: 'Manage My Booking',
+        linkLuggage: 'Luggage & Bike Allowance',
+        linkAccess: 'Accessibility & Assistance',
+        linkContact: '24/7 Belgian Support Center',
+        linkAbout: 'About BelgiCoach NV/SA',
+        linkRights: 'Passenger Rights (EU 181/2011)',
+        linkPrivacy: 'Privacy & GDPR Policy',
+        linkTerms: 'Terms of Carriage',
+        footerVat: 'All fares in EUR (€) including Belgian VAT',
+        perPassenger: 'per passenger',
+        fromPrice: 'from',
+        dailyDeps: 'daily departures',
+        depTerminal: 'Departure Terminal',
+        elapsed: 'Elapsed'
+      },
+      nl: {
+        navRoutes: 'Routes & Dienstregeling',
+        navFleet: 'Onze Vloot',
+        navStations: 'Stations',
+        navHelp: 'Hulp & Contact',
+        navMyTickets: 'Mijn Tickets',
+        ctrlDay: 'Dag',
+        ctrlDusk: 'Schemer',
+        ctrlNight: 'Nacht',
+        ctrlHorn: 'Claxon Testen',
+        weatherClear: 'Helder',
+        weatherRain: 'Regen',
+        weatherSnow: 'Sneeuw',
+        seasonChristmas: 'Kerstperiode',
+        seasonWinter: 'Winter',
+        seasonAutumn: 'Herfst',
+        seasonSpringSummer: 'Lente / Zomer',
+        liveBelgium: 'Live België',
+        step1: 'Route & Uurregeling',
+        step2: 'Stoelkeuze',
+        step3: 'Passagier & Extra’s',
+        step4: 'E-Ticket',
+        heroTitle: 'Boek Intercity Bustickets in België',
+        heroSubtitle: 'Kies uw vertrek- en aankomststad om live dienstregelingen en tarieven te bekijken en uw rit te simuleren.',
+        labelFrom: 'Van',
+        labelTo: 'Naar',
+        labelDate: 'Vertrekdatum',
+        labelPassengers: 'Passagiers',
+        labelFareType: 'Tarieftype',
+        adult1: '1 Volwassene',
+        adult2: '2 Volwassenen',
+        adult3: '3 Volwassenen',
+        adult4: '4 Volwassenen',
+        fareStandard: 'Standaard Flex',
+        fareBusiness: 'Priority Direct',
+        availDepartures: 'Beschikbare Vertrektijden',
+        btnSimulate: 'Routesimulatie Starten',
+        btnSimulating: 'Route Simuleren...',
+        btnReplaySim: 'Simulatie Herhalen',
+        baggageNote: 'Inclusief 1 stuk handbagage + 1 reiskoffer in het ruim',
+        btnContinueSeats: 'Verder naar Stoelkeuze',
+        seatTitle: 'Kies Uw Zitplaats aan Boord',
+        seatSubtitle: 'Klik op een beschikbare stoel op de plattegrond. Gereserveerde stoelen lichten op in de ramen van de bus.',
+        legendVip: 'Eerste Rij Panorama (+€6,00)',
+        legendLegroom: 'Extra Beenruimte / Tafel (+€4,00)',
+        legendStandard: 'Standaard (€0,00)',
+        legendSelected: 'Geselecteerd',
+        legendOccupied: 'Bezet',
+        bpDriver: 'Chauffeur',
+        bpWindshield: 'Voorruit',
+        bpDoor: 'Instapdeur',
+        btnBackSchedule: '← Terug naar Uurregeling',
+        btnContinueExtras: 'Verder naar Passagier & Extra’s',
+        paxTitle: 'Passagiersgegevens & Betaling',
+        paxSubtitle: 'Vul de reizigersgegevens in en kies optionele reisextra’s.',
+        terminalBanner: 'Autocar staat aan het perron — waarschuwingslichten actief en bagageruim geopend voor instappen.',
+        labelFirstName: 'Voornaam',
+        labelLastName: 'Achternaam',
+        labelEmail: 'E-mail voor E-Ticket',
+        labelPhone: 'Mobiel Nummer (SMS-meldingen)',
+        extrasHeading: 'Optionele Reisextra’s',
+        extraBagTitle: 'Extra Reiskoffer in het Ruim (tot 23 kg)',
+        extraBagSub: 'Veilig opgeborgen in het ondervloerse bagageruim',
+        extraFlexTitle: 'Flexibele Annulering & Omboekbescherming',
+        extraFlexSub: 'Gratis vertrektijd wijzigen tot 15 minuten voor vertrek',
+        paymentHeading: 'Betaalmethode',
+        btnBackSeats: '← Terug naar Stoelen',
+        btnConfirmPay: 'Bevestigen & Betalen',
+        ticketHeading: 'Boeking Bevestigd — Digitaal Instapbewijs',
+        ticketSubheading: 'Uw e-ticket is klaar. Toon de onderstaande QR-code bij het instappen aan de voordeur.',
+        officialTicket: 'Officieel Mobiel E-Ticket',
+        statusConfirmed: 'BEVESTIGD',
+        labelDeparture: 'VERTREK',
+        labelArrival: 'AANKOMST',
+        directExpress: 'Rechtstreekse Express',
+        leadPassenger: 'Hoofdpassagier',
+        travelDate: 'Reisdatum',
+        platformBay: 'Perron / Halte',
+        reservedSeats: 'Gereserveerde Stoel(en)',
+        bookingRef: 'Boekingsreferentie',
+        totalPaid: 'Totaal Betaald (Incl. BTW)',
+        ticketFooterNote: 'Deuren sluiten 5 minuten voor vertrek.<br />Gratis 5G Wi-Fi Netwerk: <strong>BelgiCoach_Express</strong>',
+        btnSoundHorn: 'Vertrekclaxon Laten Klinken',
+        btnBookAnother: 'Nieuwe Rit Boeken',
+        summaryTitle: 'Ritoverzicht',
+        directService: 'Rechtstreekse Lijn',
+        travelExtras: 'Reisextra’s',
+        serviceFee: 'Boekings- & Servicekosten',
+        freeLabel: 'Gratis',
+        totalFare: 'Totaalprijs',
+        vatNote: 'Inclusief 6% Belgische reizigers-btw',
+        instantDelivery: 'Directe levering per e-mail • Printen niet nodig',
+        corridorsTitle: 'Populaire Belgische Intercity-verbindingen',
+        corridorsSub: 'Klik op een verbinding om live dienstregelingen te laden en de rit te simuleren.',
+        amenitiesTitle: 'Inbegrepen aan Boord van Elke Autocar',
+        amenitiesSub: 'Moderne Euro-6 touringcars voor comfortabel reizen tussen Belgische steden.',
+        am1Title: 'Supersnelle 5G Wi-Fi',
+        am1Desc: 'Gratis onbeperkte verbinding in Vlaanderen, Brussel en Wallonië.',
+        am2Title: 'USB-C & Stopcontact aan de Stoel',
+        am2Desc: 'Elke stoelrij beschikt over 230V-stopcontacten en snelle USB-C-poorten.',
+        am3Title: 'Extra Beenruimte & Verstelbaar',
+        am3Desc: 'Ergonomische stoelen met lederen afwerking, voetsteun en klaptafeltje.',
+        am4Title: 'Realtime GPS-tracking',
+        am4Desc: 'Live aankomsttijden en perronupdates rechtstreeks op uw smartphone.',
+        backToBooking: '← Terug naar Ticketboeking',
+        footerTagline: 'Rechtstreekse, duurzame intercity-busverbindingen tussen Brussel, Brugge, Gent, Antwerpen, Luik en Namen.',
+        footerCol1: 'Netwerk & Vloot',
+        footerCol2: 'Klantenservice',
+        footerCol3: 'Bedrijf & Juridisch',
+        linkRoutes: 'Alle Dienstregelingen & Routes',
+        linkStations: 'Stations & Opstapplaatsen',
+        linkFleet: 'Onze Euro-6 & Elektrische Vloot',
+        linkGreen: 'Duurzaam Reizen & CO₂-rapport',
+        linkManage: 'Mijn Boeking Beheren',
+        linkLuggage: 'Bagage & Fiets meenemen',
+        linkAccess: 'Toegankelijkheid & Assistentie',
+        linkContact: '24/7 Belgische Klantendienst',
+        linkAbout: 'Over BelgiCoach NV/SA',
+        linkRights: 'Passagiersrechten (EU 181/2011)',
+        linkPrivacy: 'Privacy- & AVG-beleid',
+        linkTerms: 'Vervoersvoorwaarden',
+        footerVat: 'Alle tarieven in EUR (€) inclusief Belgische btw',
+        perPassenger: 'per passagier',
+        fromPrice: 'vanaf',
+        dailyDeps: 'dagelijkse ritten',
+        depTerminal: 'Vertrekterminal',
+        elapsed: 'Verstreken'
+      },
+      fr: {
+        navRoutes: 'Lignes & Horaires',
+        navFleet: 'Notre Flotte',
+        navStations: 'Gares & Arrêts',
+        navHelp: 'Aide & Contact',
+        navMyTickets: 'Mes Billets',
+        ctrlDay: 'Jour',
+        ctrlDusk: 'Crépuscule',
+        ctrlNight: 'Nuit',
+        ctrlHorn: 'Tester Klaxon',
+        weatherClear: 'Clair',
+        weatherRain: 'Pluie',
+        weatherSnow: 'Neige',
+        seasonChristmas: 'Saison de Noël',
+        seasonWinter: 'Hiver',
+        seasonAutumn: 'Automne',
+        seasonSpringSummer: 'Printemps / Été',
+        liveBelgium: 'Belgique en Direct',
+        step1: 'Itinéraire & Horaire',
+        step2: 'Choix du Siège',
+        step3: 'Passager & Options',
+        step4: 'E-Billet',
+        heroTitle: 'Réservez vos Billets d’Autocar Intercités en Belgique',
+        heroSubtitle: 'Sélectionnez vos villes de départ et d’arrivée pour consulter les horaires, tarifs et simuler votre trajet.',
+        labelFrom: 'Départ',
+        labelTo: 'Destination',
+        labelDate: 'Date de départ',
+        labelPassengers: 'Passagers',
+        labelFareType: 'Type de tarif',
+        adult1: '1 Adulte',
+        adult2: '2 Adultes',
+        adult3: '3 Adultes',
+        adult4: '4 Adultes',
+        fareStandard: 'Standard Flex',
+        fareBusiness: 'Priority Direct',
+        availDepartures: 'Départs Disponibles',
+        btnSimulate: 'Simuler le Trajet',
+        btnSimulating: 'Simulation en cours...',
+        btnReplaySim: 'Rejouer la Simulation',
+        baggageNote: 'Inclut 1 bagage à main + 1 valise en soute',
+        btnContinueSeats: 'Continuer vers le Choix du Siège',
+        seatTitle: 'Choisissez Votre Siège à Bord',
+        seatSubtitle: 'Cliquez sur un siège disponible sur le plan. Vos sièges réservés s’illuminent aux fenêtres du car.',
+        legendVip: 'Rangée 1 Panoramique (+6,00 €)',
+        legendLegroom: 'Espace Jambes XL / Table (+4,00 €)',
+        legendStandard: 'Standard (0,00 €)',
+        legendSelected: 'Sélectionné',
+        legendOccupied: 'Occupé',
+        bpDriver: 'Poste Conducteur',
+        bpWindshield: 'Pare-brise',
+        bpDoor: 'Porte Avant',
+        btnBackSchedule: '← Retour aux Horaires',
+        btnContinueExtras: 'Continuer vers Passager & Options',
+        paxTitle: 'Coordonnées Passager & Paiement',
+        paxSubtitle: 'Saisissez les informations du voyageur et sélectionnez vos options.',
+        terminalBanner: 'Autocar à quai au terminal — feux de détresse actifs et soute à bagages ouverte pour l’embarquement.',
+        labelFirstName: 'Prénom',
+        labelLastName: 'Nom',
+        labelEmail: 'E-mail pour l’E-Billet',
+        labelPhone: 'Numéro Mobile (Alertes SMS)',
+        extrasHeading: 'Options de Voyage Facultatives',
+        extraBagTitle: 'Valise Supplémentaire en Soute (jusqu’à 23 kg)',
+        extraBagSub: 'Rangée en toute sécurité dans la soute inférieure',
+        extraFlexTitle: 'Protection Annulation & Modification Flexible',
+        extraFlexSub: 'Changement d’horaire gratuit jusqu’à 15 minutes avant le départ',
+        paymentHeading: 'Moyen de Paiement',
+        btnBackSeats: '← Retour aux Sièges',
+        btnConfirmPay: 'Confirmer & Payer',
+        ticketHeading: 'Réservation Confirmée — Carte d’Embarquement',
+        ticketSubheading: 'Votre e-billet est prêt. Présentez le QR code ci-dessous lors de l’embarquement.',
+        officialTicket: 'E-Billet Mobile Officiel',
+        statusConfirmed: 'CONFIRMÉ',
+        labelDeparture: 'DÉPART',
+        labelArrival: 'ARRIVÉE',
+        directExpress: 'Express Direct',
+        leadPassenger: 'Passager Principal',
+        travelDate: 'Date du Voyage',
+        platformBay: 'Quai / Emplacement',
+        reservedSeats: 'Siège(s) Réservé(s)',
+        bookingRef: 'Référence Réservation',
+        totalPaid: 'Total Payé (TVA Incl.)',
+        ticketFooterNote: 'Fermeture des portes 5 minutes avant le départ.<br />Réseau Wi-Fi 5G Gratuit : <strong>BelgiCoach_Express</strong>',
+        btnSoundHorn: 'Actionner le Klaxon',
+        btnBookAnother: 'Réserver un Autre Trajet',
+        summaryTitle: 'Récapitulatif',
+        directService: 'Liaison Directe',
+        travelExtras: 'Options de Voyage',
+        serviceFee: 'Frais de Réservation',
+        freeLabel: 'Gratuit',
+        totalFare: 'Tarif Total',
+        vatNote: 'TVA belge voyageurs de 6 % incluse',
+        instantDelivery: 'Envoi immédiat du e-billet • Aucune impression requise',
+        corridorsTitle: 'Liaisons Intercités Populaires en Belgique',
+        corridorsSub: 'Cliquez sur une liaison directe pour charger les horaires et simuler le parcours.',
+        amenitiesTitle: 'Inclus à Bord de Chaque Autocar',
+        amenitiesSub: 'Autocars Euro-6 modernes conçus pour voyager confortablement entre les villes belges.',
+        am1Title: 'Wi-Fi 5G Haut Débit',
+        am1Desc: 'Connexion illimitée gratuite en Flandre, à Bruxelles et en Wallonie.',
+        am2Title: 'Prises USB-C & 230V au Siège',
+        am2Desc: 'Chaque rangée dispose de prises européennes 230V et ports USB-C rapides.',
+        am3Title: 'Espace Jambes XL & Inclinaison',
+        am3Desc: 'Sièges ergonomiques finition cuir avec repose-pieds et tablette rabattable.',
+        am4Title: 'Suivi GPS en Temps Réel',
+        am4Desc: 'Télémetrie d’arrivée en direct et alertes quai sur votre téléphone.',
+        backToBooking: '← Retour à la Réservation',
+        footerTagline: 'Liaisons autocars intercités directes et durables reliant Bruxelles, Bruges, Gand, Anvers, Liège et Namur.',
+        footerCol1: 'Réseau & Flotte',
+        footerCol2: 'Service Client',
+        footerCol3: 'Entreprise & Mentions',
+        linkRoutes: 'Tous les Horaires & Lignes',
+        linkStations: 'Gares & Points d’Embarquement',
+        linkFleet: 'Notre Flotte Euro-6 & Électrique',
+        linkGreen: 'Voyage Durable & Bilan CO₂',
+        linkManage: 'Gérer Ma Réservation',
+        linkLuggage: 'Bagages & Vélos à Bord',
+        linkAccess: 'Accessibilité & Assistance',
+        linkContact: 'Support Belge 24h/24 et 7j/7',
+        linkAbout: 'À Propos de BelgiCoach NV/SA',
+        linkRights: 'Droits des Passagers (UE 181/2011)',
+        linkPrivacy: 'Confidentialité & RGPD',
+        linkTerms: 'Conditions Générales de Transport',
+        footerVat: 'Tous les tarifs en EUR (€) TVA belge incluse',
+        perPassenger: 'par passager',
+        fromPrice: 'dès',
+        dailyDeps: 'départs quotidiens',
+        depTerminal: 'Terminal de Départ',
+        elapsed: 'Écoulé'
+      }
+    };
+
+    function t(key) {
+      const dict = I18N[appState.lang] || I18N.en;
+      return dict[key] || I18N.en[key] || key;
+    }
+
+    function getCityName(cityId) {
+      const city = CITIES[cityId] || CITIES.brussels;
+      return city.names[appState.lang] || city.names.en;
+    }
+
+    // 1. MUTED ARCHITECTURAL SKYLINE ILLUSTRATIONS FOR 6 BELGIAN CITIES (TRILINGUAL NAMES)
     const CITIES = {
       brussels: {
         id: 'brussels',
-        name: 'Brussels',
+        names: { en: 'Brussels', nl: 'Brussel', fr: 'Bruxelles' },
         daySky: 'linear-gradient(180deg, #dbeafe 0%, #eff6ff 62%, #f8fafc 100%)',
         skyline: `
           <g fill="#94a3b8" opacity="0.28">
@@ -2235,13 +2833,11 @@
             <polygon points="90,135 120,112 150,135" />
             <rect x="1030" y="128" width="85" height="82" />
           </g>
-          <!-- Brussels Town Hall Spire -->
           <g transform="translate(210, 68)" fill="#64748b" opacity="0.38">
             <rect x="14" y="64" width="38" height="78" />
             <polygon points="18,64 33,14 48,64" />
             <line x1="33" y1="2" x2="33" y2="14" stroke="#64748b" stroke-width="2" />
           </g>
-          <!-- Atomium Architectural Silhouette -->
           <g transform="translate(860, 72)" stroke="#64748b" fill="#94a3b8" opacity="0.38">
             <line x1="48" y1="12" x2="48" y2="124" stroke-width="3.5" />
             <line x1="16" y1="42" x2="80" y2="94" stroke-width="2.5" />
@@ -2262,16 +2858,14 @@
       },
       bruges: {
         id: 'bruges',
-        name: 'Bruges',
+        names: { en: 'Bruges', nl: 'Brugge', fr: 'Bruges' },
         daySky: 'linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 62%, #f8fafc 100%)',
         skyline: `
-          <!-- Bruges Belfry -->
           <g transform="translate(200, 62)" fill="#64748b" opacity="0.36">
             <rect x="16" y="54" width="48" height="94" />
             <rect x="22" y="24" width="36" height="30" />
             <polygon points="20,24 40,8 60,24" />
           </g>
-          <!-- Stepped-Gable Guildhouses -->
           <g transform="translate(830, 108)" fill="#64748b" opacity="0.34">
             <polygon points="0,34 8,34 8,24 18,24 18,14 30,14 30,6 42,6 42,14 54,14 54,24 64,24 64,34 72,34 72,102 0,102" />
             <polygon points="78,44 88,44 88,32 100,32 100,20 114,20 114,32 126,32 126,44 136,44 136,102 78,102" />
@@ -2280,10 +2874,9 @@
       },
       ghent: {
         id: 'ghent',
-        name: 'Ghent',
+        names: { en: 'Ghent', nl: 'Gent', fr: 'Gand' },
         daySky: 'linear-gradient(180deg, #dbeafe 0%, #f1f5f9 65%, #f8fafc 100%)',
         skyline: `
-          <!-- Gravensteen Castle -->
           <g transform="translate(180, 104)" fill="#64748b" opacity="0.35">
             <rect x="8" y="24" width="110" height="82" />
             <rect x="34" y="4" width="56" height="34" />
@@ -2292,7 +2885,6 @@
             <rect x="84" y="16" width="12" height="8" />
             <rect x="106" y="16" width="12" height="8" />
           </g>
-          <!-- Three Towers of Ghent -->
           <g transform="translate(845, 76)" fill="#64748b" opacity="0.36">
             <rect x="0" y="48" width="32" height="86" />
             <polygon points="0,48 16,24 32,48" />
@@ -2305,15 +2897,13 @@
       },
       antwerp: {
         id: 'antwerp',
-        name: 'Antwerp',
+        names: { en: 'Antwerp', nl: 'Antwerpen', fr: 'Anvers' },
         daySky: 'linear-gradient(180deg, #e0f2fe 0%, #eff6ff 62%, #f8fafc 100%)',
         skyline: `
-          <!-- Cathedral of Our Lady Spire -->
           <g transform="translate(205, 54)" fill="#64748b" opacity="0.38">
             <rect x="20" y="76" width="44" height="80" />
             <polygon points="26,76 42,8 58,76" />
           </g>
-          <!-- Port of Antwerp Cranes -->
           <g transform="translate(835, 92)" stroke="#64748b" fill="#64748b" opacity="0.35">
             <line x1="45" y1="118" x2="45" y2="18" stroke-width="3.5" />
             <line x1="16" y1="28" x2="105" y2="10" stroke-width="3" />
@@ -2324,11 +2914,10 @@
       },
       liege: {
         id: 'liege',
-        name: 'Liège',
+        names: { en: 'Liège', nl: 'Luik', fr: 'Liège' },
         daySky: 'linear-gradient(180deg, #dbeafe 0%, #eff6ff 62%, #f8fafc 100%)',
         skyline: `
           <path d="M0 210 Q280 135 600 190 T1200 165 L1200 210 Z" fill="#94a3b8" opacity="0.22" />
-          <!-- Liège-Guillemins Station Arch -->
           <g transform="translate(770, 110)" stroke="#64748b" fill="none" opacity="0.4">
             <path d="M10 100 Q120 12 230 100" stroke-width="6" />
             <path d="M30 100 Q120 34 210 100" stroke-width="3.5" />
@@ -2340,10 +2929,9 @@
       },
       namur: {
         id: 'namur',
-        name: 'Namur',
+        names: { en: 'Namur', nl: 'Namen', fr: 'Namur' },
         daySky: 'linear-gradient(180deg, #dbeafe 0%, #f1f5f9 62%, #f8fafc 100%)',
         skyline: `
-          <!-- Citadel of Namur Cliff & Ramparts -->
           <g transform="translate(150, 96)" fill="#64748b" opacity="0.35">
             <polygon points="0,114 38,54 175,46 225,114" />
             <rect x="64" y="24" width="90" height="24" />
@@ -2379,33 +2967,33 @@
 
     // 2. BELGIAN INTERCITY ROUTE DISTANCES, DURATIONS & BASE FARES
     const ROUTES = {
-      'brussels-bruges': { km: 98, duration: '1h 25m', mins: 85, fare: 14.50, highway: 'Highway E40 West' },
-      'brussels-ghent': { km: 56, duration: '0h 50m', mins: 50, fare: 12.00, highway: 'Highway E40 West' },
-      'brussels-antwerp': { km: 45, duration: '0h 45m', mins: 45, fare: 11.50, highway: 'Highway E19 North' },
-      'brussels-liege': { km: 97, duration: '1h 15m', mins: 75, fare: 14.50, highway: 'Highway E40 East' },
-      'brussels-namur': { km: 64, duration: '0h 55m', mins: 55, fare: 12.50, highway: 'Highway E411 South' },
-      'bruges-ghent': { km: 48, duration: '0h 42m', mins: 42, fare: 11.50, highway: 'Highway E40 East' },
-      'bruges-antwerp': { km: 95, duration: '1h 25m', mins: 85, fare: 15.00, highway: 'Expressway N49 / E34' },
-      'bruges-liege': { km: 192, duration: '2h 25m', mins: 145, fare: 24.50, highway: 'Trans-Belgium E40' },
-      'bruges-namur': { km: 158, duration: '2h 05m', mins: 125, fare: 21.00, highway: 'Highway E40 / E411' },
-      'ghent-antwerp': { km: 59, duration: '0h 52m', mins: 52, fare: 12.00, highway: 'Highway E17 North' },
-      'ghent-liege': { km: 151, duration: '1h 55m', mins: 115, fare: 19.50, highway: 'Highway E40 East' },
-      'ghent-namur': { km: 118, duration: '1h 50m', mins: 110, fare: 17.50, highway: 'Highway E40 / E411' },
-      'antwerp-liege': { km: 124, duration: '1h 35m', mins: 95, fare: 17.50, highway: 'Highway E313 East' },
-      'antwerp-namur': { km: 108, duration: '1h 30m', mins: 90, fare: 16.50, highway: 'Highway E19 / E411' },
-      'liege-namur': { km: 65, duration: '0h 55m', mins: 55, fare: 12.50, highway: 'Meuse Valley E42' }
+      'brussels-bruges': { km: 98, duration: '1h 25m', mins: 85, fare: 14.50, highway: 'E40 West', freq: 18 },
+      'brussels-ghent': { km: 56, duration: '0h 50m', mins: 50, fare: 12.00, highway: 'E40 West', freq: 24 },
+      'brussels-antwerp': { km: 45, duration: '0h 45m', mins: 45, fare: 11.50, highway: 'E19 North', freq: 28 },
+      'brussels-liege': { km: 97, duration: '1h 15m', mins: 75, fare: 14.50, highway: 'E40 East', freq: 16 },
+      'brussels-namur': { km: 64, duration: '0h 55m', mins: 55, fare: 12.50, highway: 'E411 South', freq: 14 },
+      'bruges-ghent': { km: 48, duration: '0h 42m', mins: 42, fare: 11.50, highway: 'E40 East', freq: 20 },
+      'bruges-antwerp': { km: 95, duration: '1h 25m', mins: 85, fare: 15.00, highway: 'N49 / E34', freq: 12 },
+      'bruges-liege': { km: 192, duration: '2h 25m', mins: 145, fare: 24.50, highway: 'Trans-Belgium E40', freq: 8 },
+      'bruges-namur': { km: 158, duration: '2h 05m', mins: 125, fare: 21.00, highway: 'E40 / E411', freq: 8 },
+      'ghent-antwerp': { km: 59, duration: '0h 52m', mins: 52, fare: 12.00, highway: 'E17 North', freq: 24 },
+      'ghent-liege': { km: 151, duration: '1h 55m', mins: 115, fare: 19.50, highway: 'E40 East', freq: 10 },
+      'ghent-namur': { km: 118, duration: '1h 50m', mins: 110, fare: 17.50, highway: 'E40 / E411', freq: 10 },
+      'antwerp-liege': { km: 124, duration: '1h 35m', mins: 95, fare: 17.50, highway: 'E313 East', freq: 14 },
+      'antwerp-namur': { km: 108, duration: '1h 30m', mins: 90, fare: 16.50, highway: 'E19 / E411', freq: 12 },
+      'liege-namur': { km: 65, duration: '0h 55m', mins: 55, fare: 12.50, highway: 'Meuse Valley E42', freq: 16 }
     };
 
     const DEPARTURES = [
-      { id: 'dep1', dep: '08:30', label: 'Morning Direct', offset: 0 },
-      { id: 'dep2', dep: '11:15', label: 'Midday Express', offset: 0 },
-      { id: 'dep3', dep: '14:45', label: 'Afternoon Direct', offset: 1.50 },
-      { id: 'dep4', dep: '18:00', label: 'Evening Express', offset: 0 }
+      { id: 'dep1', dep: '08:30', label: { en: 'Morning Direct', nl: 'Ochtend Direct', fr: 'Matin Direct' }, offset: 0 },
+      { id: 'dep2', dep: '11:15', label: { en: 'Midday Express', nl: 'Middag Express', fr: 'Midi Express' }, offset: 0 },
+      { id: 'dep3', dep: '14:45', label: { en: 'Afternoon Direct', nl: 'Namiddag Direct', fr: 'Après-midi Direct' }, offset: 1.50 },
+      { id: 'dep4', dep: '18:00', label: { en: 'Evening Express', nl: 'Avond Express', fr: 'Soir Express' }, offset: 0 }
     ];
 
     function getRouteInfo(from, to) {
       return ROUTES[`${from}-${to}`] || ROUTES[`${to}-${from}`] || {
-        km: 85, duration: '1h 15m', mins: 75, fare: 14.50, highway: 'Highway E40'
+        km: 85, duration: '1h 15m', mins: 75, fare: 14.50, highway: 'E40', freq: 12
       };
     }
 
@@ -2419,6 +3007,7 @@
 
     // 3. APPLICATION STATE
     const appState = {
+      lang: 'en',
       fromCity: 'brussels',
       toCity: 'bruges',
       selectedDepId: 'dep2',
@@ -2426,16 +3015,188 @@
       selectedSeats: [],
       paymentMethod: 'bancontact',
       timeOfDay: 'day',
-      isRaining: false,
+      weatherMode: 'clear', // 'clear' | 'rain' | 'snow'
+      season: 'winter',     // 'christmas' | 'winter' | 'autumn' | 'springsummer'
+      liveTempC: null,
       doorOpen: false,
       isMoving: true,
       currentStep: 1,
       currentScene: 'brussels',
       simInterval: null,
-      bookingConfirmed: false
+      bookingConfirmed: false,
+      lastBookedTicket: null,
+      currentRoutePath: '/'
     };
 
-    // 4. WEB AUDIO API (REFINED DUAL-TONE AIR HORN & PNEUMATIC DOOR)
+    // 4. REAL-DATE SEASON & LIVE BELGIAN WEATHER DETECTION (OPEN-METEO)
+    function detectCalendarSeason() {
+      const now = new Date();
+      const month = now.getMonth() + 1; // 1–12
+      const day = now.getDate();
+
+      if ((month === 12 && day >= 1) || (month === 1 && day <= 6)) {
+        return 'christmas';
+      }
+      if (month === 1 || month === 2 || month === 11 || month === 12) {
+        return 'winter';
+      }
+      if (month === 9 || month === 10) {
+        return 'autumn';
+      }
+      return 'springsummer';
+    }
+
+    function detectLocalDaylight() {
+      const hour = new Date().getHours();
+      if (hour >= 8 && hour < 16) return 'day';
+      if ((hour >= 6 && hour < 8) || (hour >= 16 && hour < 19)) return 'dusk';
+      return 'night';
+    }
+
+    async function initSeasonAndLiveWeather() {
+      appState.season = detectCalendarSeason();
+      const initialTod = detectLocalDaylight();
+      setTimeOfDay(initialTod, false);
+      renderSeasonalProps();
+      updateSeasonBadge();
+
+      // Fetch real-time weather in Brussels, Belgium (Open-Meteo free no-key endpoint)
+      try {
+        const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=50.8503&longitude=4.3517&current=temperature_2m,precipitation,weather_code&timezone=Europe%2FBrussels');
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.current) {
+            const temp = Math.round(data.current.temperature_2m);
+            const code = data.current.weather_code;
+            const precip = data.current.precipitation || 0;
+            appState.liveTempC = temp;
+
+            // WMO weather codes: 71-77 & 85-86 = snow; 51-67 & 80-99 = rain
+            const isSnowCode = (code >= 71 && code <= 77) || (code >= 85 && code <= 86);
+            const isRainCode = (code >= 51 && code <= 67) || (code >= 80 && code <= 99) || precip > 0.1;
+
+            if (isSnowCode || (isRainCode && temp <= 1)) {
+              setWeatherMode('snow');
+            } else if (isRainCode) {
+              setWeatherMode('rain');
+            } else {
+              setWeatherMode('clear');
+            }
+            updateSeasonBadge();
+          }
+        }
+      } catch (e) {
+        // Graceful fallback to calendar season default if offline
+        updateSeasonBadge();
+      }
+    }
+
+    function updateSeasonBadge() {
+      const badge = document.getElementById('seasonLiveBadge');
+      if (!badge) return;
+      const seasonMap = {
+        christmas: t('seasonChristmas'),
+        winter: t('seasonWinter'),
+        autumn: t('seasonAutumn'),
+        springsummer: t('seasonSpringSummer')
+      };
+      const seasonText = seasonMap[appState.season] || t('seasonWinter');
+      const tempPart = appState.liveTempC !== null ? ` • ${appState.liveTempC}°C` : '';
+      badge.textContent = `${seasonText}${tempPart} • ${t('liveBelgium')}`;
+    }
+
+    function renderSeasonalProps() {
+      const layer = document.getElementById('seasonalPropsLayer');
+      const wreath = document.getElementById('christmasCoachWreath');
+      if (!layer) return;
+
+      wreath.setAttribute('opacity', appState.season === 'christmas' ? '1' : '0');
+
+      if (appState.season === 'christmas') {
+        // Warm golden fairy lights along guardrail & subtle snow-capped pine silhouettes
+        let bulbs = '';
+        for (let x = 24; x < 1200; x += 48) {
+          const color = (x / 48) % 2 === 0 ? '#fbbf24' : '#ef4444';
+          const delay = ((x % 192) / 96).toFixed(2);
+          bulbs += `<circle cx="${x}" cy="205" r="2.2" fill="${color}" class="fairy-bulb" style="animation-delay:${delay}s" />`;
+        }
+        layer.innerHTML = `
+          <g opacity="0.45">
+            <polygon points="85,206 98,176 111,206" fill="#1e293b" />
+            <polygon points="88,190 98,166 108,190" fill="#334155" />
+            <polygon points="1095,206 1108,174 1121,206" fill="#1e293b" />
+            <polygon points="1098,188 1108,164 1118,188" fill="#334155" />
+          </g>
+          <g>${bulbs}</g>
+        `;
+      } else if (appState.season === 'winter') {
+        // Bare winter roadside branches
+        layer.innerHTML = `
+          <g stroke="#64748b" stroke-width="1.6" fill="none" opacity="0.38">
+            <path d="M95 206 L95 176 M95 188 L85 178 M95 184 L105 174" />
+            <path d="M1105 206 L1105 174 M1105 186 L1094 176 M1105 182 L1115 172" />
+          </g>
+        `;
+      } else if (appState.season === 'autumn') {
+        // Warm amber & ochre autumn trees
+        layer.innerHTML = `
+          <g opacity="0.45">
+            <rect x="93" y="188" width="4" height="18" fill="#78350f" />
+            <circle cx="95" cy="180" r="14" fill="#d97706" />
+            <circle cx="87" cy="184" r="10" fill="#b45309" />
+            <rect x="1103" y="188" width="4" height="18" fill="#78350f" />
+            <circle cx="1105" cy="179" r="15" fill="#ea580c" />
+            <circle cx="1113" cy="184" r="10" fill="#d97706" />
+          </g>
+        `;
+      } else {
+        // Lush green spring/summer roadside trees
+        layer.innerHTML = `
+          <g opacity="0.42">
+            <rect x="93" y="188" width="4" height="18" fill="#475569" />
+            <circle cx="95" cy="179" r="14" fill="#10b981" />
+            <circle cx="87" cy="183" r="10" fill="#059669" />
+            <rect x="1103" y="188" width="4" height="18" fill="#475569" />
+            <circle cx="1105" cy="178" r="15" fill="#10b981" />
+            <circle cx="1113" cy="183" r="10" fill="#059669" />
+          </g>
+        `;
+      }
+    }
+
+    // 5. LANGUAGE SWITCHER (EN / NL / FR)
+    function setLanguage(lang) {
+      appState.lang = lang;
+      document.documentElement.lang = lang;
+      ['en', 'nl', 'fr'].forEach(code => {
+        document.getElementById(`lang-${code}`).classList.toggle('active', code === lang);
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key === 'ticketFooterNote') {
+          el.innerHTML = t(key);
+        } else {
+          el.textContent = t(key);
+        }
+      });
+
+      // Refresh dynamic dropdowns, schedules, seat labels, corridors, weather & active subpage
+      const prevFrom = appState.fromCity;
+      const prevTo = appState.toCity;
+      initCityDropdowns(prevFrom, prevTo);
+      renderSeatBlueprint();
+      renderCorridorsGrid();
+      updateWeatherButtonLabel();
+      updateSeasonBadge();
+      updateSummary();
+
+      if (appState.currentRoutePath !== '/') {
+        renderSubPage(appState.currentRoutePath);
+      }
+    }
+
+    // 6. WEB AUDIO API (REFINED DUAL-TONE AIR HORN & PNEUMATIC DOOR)
     let audioCtx = null;
 
     function getAudioContext() {
@@ -2474,16 +3235,17 @@
         });
       }
 
-      // Brief Headlight Flash & Subtle Tooltip Badge
+      // Momentary High-Beam Flash (restores strictly to OFF during Day, ON during Dusk/Night)
       const cone = document.getElementById('headlightCone');
-      const prevOp = appState.timeOfDay === 'night' ? '0.82' : '0.22';
-      cone.setAttribute('opacity', '0.95');
-      setTimeout(() => cone.setAttribute('opacity', prevOp), 350);
+      const lens = document.getElementById('headlightLens');
+      cone.setAttribute('opacity', '0.92');
+      lens.setAttribute('fill', '#fef08a');
+      setTimeout(() => applyHeadlightState(), 340);
 
       const badge = document.getElementById('hornBadge');
-      const fromName = CITIES[appState.fromCity].name;
-      const toName = CITIES[appState.toCity].name;
-      badge.textContent = `Dual-Tone Air Horn • ${fromName} → ${toName} Express`;
+      const fromName = getCityName(appState.fromCity);
+      const toName = getCityName(appState.toCity);
+      badge.textContent = `${fromName} → ${toName} Express`;
       badge.classList.add('visible');
       clearTimeout(window.hornTimer);
       window.hornTimer = setTimeout(() => badge.classList.remove('visible'), 2200);
@@ -2522,7 +3284,7 @@
       }
     }
 
-    // 5. HERO BANNER ENVIRONMENT & MOTION CONTROLS
+    // 7. HERO BANNER ENVIRONMENT, HEADLIGHTS & MOTION CONTROLS
     function setCoachMotion(moving, speedMult = 1.0) {
       appState.isMoving = moving;
       const wRear = document.getElementById('wheelRear');
@@ -2546,13 +3308,36 @@
       }
     }
 
+    function applyHeadlightState() {
+      const cone = document.getElementById('headlightCone');
+      const lens = document.getElementById('headlightLens');
+      const tail = document.getElementById('taillightLens');
+
+      if (appState.timeOfDay === 'day') {
+        // Completely OFF during daytime
+        cone.setAttribute('opacity', '0');
+        lens.setAttribute('fill', '#64748b');
+        tail.setAttribute('fill', '#7f1d1d');
+      } else if (appState.timeOfDay === 'dusk') {
+        // Low-beam running lights at dusk
+        cone.setAttribute('opacity', '0.45');
+        lens.setAttribute('fill', '#fef08a');
+        tail.setAttribute('fill', '#ef4444');
+      } else {
+        // Full night beams
+        cone.setAttribute('opacity', '0.85');
+        lens.setAttribute('fill', '#fef9c3');
+        tail.setAttribute('fill', '#ef4444');
+      }
+    }
+
     function setTimeOfDay(mode) {
       appState.timeOfDay = mode;
       ['day', 'dusk', 'night'].forEach(m => {
         document.getElementById(`tod-${m}`).classList.toggle('active', m === mode);
       });
       document.getElementById('nightStars').setAttribute('opacity', mode === 'night' ? '0.85' : '0');
-      document.getElementById('headlightCone').setAttribute('opacity', mode === 'night' ? '0.82' : (mode === 'dusk' ? '0.45' : '0.22'));
+      applyHeadlightState();
       applyHeroBackground();
     }
 
@@ -2562,38 +3347,82 @@
         banner.style.background = 'linear-gradient(180deg, #090d16 0%, #1e293b 68%, #334155 100%)';
       } else if (appState.timeOfDay === 'dusk') {
         banner.style.background = 'linear-gradient(180deg, #cbd5e1 0%, #fed7aa 55%, #f8fafc 100%)';
-      } else if (appState.isRaining) {
+      } else if (appState.weatherMode !== 'clear') {
         banner.style.background = 'linear-gradient(180deg, #cbd5e1 0%, #e2e8f0 65%, #f8fafc 100%)';
+      } else if (appState.season === 'autumn') {
+        banner.style.background = 'linear-gradient(180deg, #e0f2fe 0%, #fef3c7 65%, #f8fafc 100%)';
+      } else if (appState.season === 'winter' || appState.season === 'christmas') {
+        banner.style.background = 'linear-gradient(180deg, #dbeafe 0%, #f1f5f9 65%, #f8fafc 100%)';
       } else {
         const city = CITIES[appState.currentScene] || CITIES.brussels;
         banner.style.background = city.daySky;
       }
     }
 
-    function toggleWeather() {
-      appState.isRaining = !appState.isRaining;
+    function updateWeatherButtonLabel() {
+      const label = document.getElementById('weatherLabel');
+      if (!label) return;
+      if (appState.weatherMode === 'rain') label.textContent = t('weatherRain');
+      else if (appState.weatherMode === 'snow') label.textContent = t('weatherSnow');
+      else label.textContent = t('weatherClear');
+    }
+
+    function setWeatherMode(mode) {
+      appState.weatherMode = mode;
       const rainLayer = document.getElementById('rainLayer');
       const wiper = document.getElementById('coachWiper');
-      const label = document.getElementById('weatherLabel');
+      updateWeatherButtonLabel();
 
-      if (appState.isRaining) {
-        label.textContent = 'Light Rain';
+      if (mode === 'rain') {
         wiper.classList.add('wiper-active');
-        wiper.setAttribute('opacity', '0.9');
+        wiper.setAttribute('opacity', '0.88');
         let drops = '';
-        for (let i = 0; i < 34; i++) {
+        for (let i = 0; i < 32; i++) {
           const x = Math.floor(Math.random() * 1220);
-          const delay = (Math.random() * 0.75).toFixed(2);
-          drops += `<line x1="${x}" y1="-10" x2="${x - 5}" y2="6" stroke="#64748b" stroke-width="1.2" class="rain-drop" style="animation-delay:${delay}s" />`;
+          const delay = (Math.random() * 0.85).toFixed(2);
+          drops += `<line x1="${x}" y1="-10" x2="${x - 5}" y2="5" stroke="#64748b" stroke-width="1.2" class="rain-drop" style="animation-delay:${delay}s" />`;
         }
         rainLayer.innerHTML = drops;
+      } else if (mode === 'snow') {
+        wiper.classList.add('wiper-active');
+        wiper.setAttribute('opacity', '0.85');
+        let flakes = '';
+        for (let i = 0; i < 34; i++) {
+          const x = Math.floor(Math.random() * 1220);
+          const r = (1.6 + Math.random() * 1.6).toFixed(1);
+          const delay = (Math.random() * 3.8).toFixed(2);
+          flakes += `<circle cx="${x}" cy="-8" r="${r}" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.4" class="snow-flake" style="animation-delay:${delay}s" />`;
+        }
+        rainLayer.innerHTML = flakes;
       } else {
-        label.textContent = 'Clear';
         wiper.classList.remove('wiper-active');
-        wiper.setAttribute('opacity', '0.4');
-        rainLayer.innerHTML = '';
+        wiper.setAttribute('opacity', '0');
+        if (appState.season === 'autumn') {
+          let leaves = '';
+          const colors = ['#d97706', '#b45309', '#ea580c'];
+          for (let i = 0; i < 14; i++) {
+            const x = Math.floor(Math.random() * 1200);
+            const c = colors[i % colors.length];
+            const delay = (Math.random() * 4.6).toFixed(2);
+            leaves += `<ellipse cx="${x}" cy="-8" rx="3.2" ry="1.8" fill="${c}" class="autumn-leaf" style="animation-delay:${delay}s" />`;
+          }
+          rainLayer.innerHTML = leaves;
+        } else {
+          rainLayer.innerHTML = '';
+        }
       }
       applyHeroBackground();
+    }
+
+    function toggleWeather() {
+      // Cycle Clear -> Rain -> Snow (in Winter/Christmas) -> Clear
+      if (appState.weatherMode === 'clear') {
+        setWeatherMode('rain');
+      } else if (appState.weatherMode === 'rain' && (appState.season === 'winter' || appState.season === 'christmas')) {
+        setWeatherMode('snow');
+      } else {
+        setWeatherMode('clear');
+      }
     }
 
     function setBannerScene(sceneKey) {
@@ -2611,15 +3440,15 @@
       }, 180);
     }
 
-    // 6. ROUTE SELECTION, SCHEDULES & LIVE JOURNEY SIMULATION
-    function initCityDropdowns() {
+    // 8. ROUTE SELECTION, SCHEDULES & LIVE JOURNEY SIMULATION
+    function initCityDropdowns(keepFrom, keepTo) {
       const fromSel = document.getElementById('fromSelect');
       const toSel = document.getElementById('toSelect');
-      const optionsHtml = Object.values(CITIES).map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      const optionsHtml = Object.values(CITIES).map(c => `<option value="${c.id}">${getCityName(c.id)}</option>`).join('');
       fromSel.innerHTML = optionsHtml;
       toSel.innerHTML = optionsHtml;
-      fromSel.value = appState.fromCity;
-      toSel.value = appState.toCity;
+      fromSel.value = keepFrom || appState.fromCity;
+      toSel.value = keepTo || appState.toCity;
       syncRouteUI();
     }
 
@@ -2629,15 +3458,15 @@
       Array.from(toSel.options).forEach(o => o.disabled = (o.value === appState.fromCity));
       Array.from(fromSel.options).forEach(o => o.disabled = (o.value === appState.toCity));
 
-      const fromCity = CITIES[appState.fromCity];
-      const toCity = CITIES[appState.toCity];
+      const fromName = getCityName(appState.fromCity);
+      const toName = getCityName(appState.toCity);
       const route = getRouteInfo(appState.fromCity, appState.toCity);
 
-      document.getElementById('bannerStatusTag').textContent = `Departure Terminal • ${fromCity.name}`;
-      document.getElementById('bannerRouteTitle').textContent = `${fromCity.name} → ${toCity.name} (${route.km} km)`;
-      document.getElementById('bannerRouteSub').textContent = `${route.highway} • Elapsed: 0h 00m / ${route.duration}`;
-      document.getElementById('coachLedText').textContent = toCity.name.toUpperCase();
-      document.getElementById('schedRouteHeading').textContent = `${fromCity.name} → ${toCity.name}`;
+      document.getElementById('bannerStatusTag').textContent = `${t('depTerminal')} • ${fromName}`;
+      document.getElementById('bannerRouteTitle').textContent = `${fromName} → ${toName} (${route.km} km)`;
+      document.getElementById('bannerRouteSub').textContent = `${route.highway} • ${t('elapsed')}: 0h 00m / ${route.duration}`;
+      document.getElementById('coachLedText').textContent = toName.toUpperCase();
+      document.getElementById('schedRouteHeading').textContent = `${fromName} → ${toName}`;
 
       renderDepartureList();
       updateSummary();
@@ -2672,6 +3501,7 @@
     }
 
     function quickSelectCorridor(fromId, toId) {
+      navigateTo('/');
       appState.fromCity = fromId;
       appState.toCity = toId;
       document.getElementById('fromSelect').value = fromId;
@@ -2692,6 +3522,7 @@
         const arrTime = addMinutesToTime(d.dep, route.mins);
         const unitPrice = route.fare + d.offset + classMult;
         const isSel = d.id === appState.selectedDepId;
+        const badgeLabel = d.label[appState.lang] || d.label.en;
         return `
           <div class="schedule-card ${isSel ? 'selected' : ''}" onclick="selectDeparture('${d.id}')">
             <div class="sched-times">
@@ -2702,11 +3533,39 @@
                 <span>${route.km} km</span>
               </div>
               <span class="sched-time-big">${arrTime}</span>
-              <span class="sched-badge">${d.label}</span>
+              <span class="sched-badge">${badgeLabel}</span>
             </div>
             <div class="sched-price">
               <strong>&euro;${unitPrice.toFixed(2)}</strong>
-              <span>per passenger</span>
+              <span>${t('perPassenger')}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCorridorsGrid() {
+      const grid = document.getElementById('corridorsGrid');
+      if (!grid) return;
+      const featured = [
+        ['brussels', 'bruges', '9.90'],
+        ['antwerp', 'ghent', '7.50'],
+        ['brussels', 'liege', '11.50'],
+        ['ghent', 'bruges', '6.90'],
+        ['brussels', 'namur', '8.50'],
+        ['antwerp', 'bruges', '10.90']
+      ];
+      grid.innerHTML = featured.map(([fromId, toId, promo]) => {
+        const r = getRouteInfo(fromId, toId);
+        return `
+          <div class="corridor-card" onclick="quickSelectCorridor('${fromId}', '${toId}')">
+            <div>
+              <div class="corridor-route">${getCityName(fromId)} &rarr; ${getCityName(toId)}</div>
+              <div class="corridor-meta">${r.km} km &bull; ${r.duration} &bull; ${r.freq} ${t('dailyDeps')}</div>
+            </div>
+            <div class="corridor-price">
+              <span>${t('fromPrice')}</span>
+              <strong>&euro;${promo}</strong>
             </div>
           </div>
         `;
@@ -2733,8 +3592,8 @@
       if (appState.doorOpen) toggleCoachDoor();
       setCoachMotion(true, 1.45);
 
-      const fromCity = CITIES[appState.fromCity];
-      const toCity = CITIES[appState.toCity];
+      const fromName = getCityName(appState.fromCity);
+      const toName = getCityName(appState.toCity);
       const route = getRouteInfo(appState.fromCity, appState.toCity);
       const bar = document.getElementById('heroProgressBar');
       const tag = document.getElementById('bannerStatusTag');
@@ -2744,8 +3603,8 @@
       let pct = 2;
       let stage = 'dep';
       setBannerScene(appState.fromCity);
-      tag.textContent = `En Route • Departing ${fromCity.name}`;
-      btnLabel.textContent = 'Simulating Route...';
+      tag.textContent = `${fromName} → ${toName}`;
+      btnLabel.textContent = t('btnSimulating');
 
       appState.simInterval = setInterval(() => {
         pct += 3.2;
@@ -2755,28 +3614,28 @@
         const elapsed = Math.round((clamped / 100) * route.mins);
         const eh = Math.floor(elapsed / 60);
         const em = String(elapsed % 60).padStart(2, '0');
-        sub.textContent = `${route.highway} • Elapsed: ${eh}h ${em}m / ${route.duration}`;
+        sub.textContent = `${route.highway} • ${t('elapsed')}: ${eh}h ${em}m / ${route.duration}`;
 
         if (clamped >= 30 && clamped < 68 && stage !== 'mid') {
           stage = 'mid';
           setBannerScene('countryside');
-          tag.textContent = `Cruising Belgian Corridor • ${route.highway}`;
+          tag.textContent = `${route.highway} • ${fromName} → ${toName}`;
         } else if (clamped >= 68 && stage !== 'arr') {
           stage = 'arr';
           setBannerScene(appState.toCity);
-          tag.textContent = `Approaching ${toCity.name} Central Station`;
+          tag.textContent = `${toName} Central`;
         }
 
         if (clamped >= 100) {
           clearInterval(appState.simInterval);
           setCoachMotion(true, 1.0);
-          tag.textContent = `Arrived • ${toCity.name} Central Station`;
-          btnLabel.textContent = 'Replay Route Simulation';
+          tag.textContent = `${toName} Central`;
+          btnLabel.textContent = t('btnReplaySim');
         }
       }, 130);
     }
 
-    // 7. STEP 2: 2-AXLE COACH ARCHITECTURAL SEAT MAP (10 ROWS = 40 SEATS)
+    // 9. STEP 2: 2-AXLE COACH ARCHITECTURAL SEAT MAP (10 ROWS = 40 SEATS)
     const COACH_ROWS = [
       { row: 1, tier: 'vip', fee: 6, note: 'PANORAMA', busy: ['1B'] },
       { row: 2, tier: 'standard', fee: 0, note: '', busy: ['2C'] },
@@ -2807,7 +3666,7 @@
           if (isBusy) cls += ' occupied';
           if (isSel) cls += ' selected';
 
-          const sub = isBusy ? 'Taken' : (isSel ? 'Selected' : (r.fee > 0 ? `+€${r.fee}` : 'Free'));
+          const sub = isBusy ? '—' : (isSel ? '✓' : (r.fee > 0 ? `+€${r.fee}` : t('freeLabel')));
           return `
             <button type="button" class="${cls}" ${isBusy ? 'disabled' : `onclick="toggleSeatChoice('${id}', '${r.tier}', ${r.fee})"`}>
               <span>${id}</span>
@@ -2830,16 +3689,16 @@
         if (r.facilityAfter) {
           html += `
             <div class="bp-facility-row">
-              <div class="facility-box" style="grid-column: span 2;">Middle Exit</div>
+              <div class="facility-box" style="grid-column: span 2;">Exit</div>
               <div class="bp-aisle">WC</div>
-              <div class="facility-box">WC &amp; Coffee Bar</div>
+              <div class="facility-box">WC &amp; Coffee</div>
             </div>
           `;
         }
         return html;
       }).join('');
 
-      document.getElementById('seatCounterPill').textContent = `${appState.selectedSeats.length} of ${appState.passengers} selected`;
+      document.getElementById('seatCounterPill').textContent = `${appState.selectedSeats.length} / ${appState.passengers}`;
       renderCoachWindowSeats();
     }
 
@@ -2873,7 +3732,7 @@
       }).join('');
     }
 
-    // 8. STEP NAVIGATION, TERMINAL BOARDING SIMULATION & SUMMARY
+    // 10. STEP NAVIGATION, TERMINAL BOARDING SIMULATION & SUMMARY
     function setTerminalBayMode(enabled) {
       const hRear = document.getElementById('hazardRear');
       const hFront = document.getElementById('hazardFront');
@@ -2888,7 +3747,7 @@
         bayDoor.style.transform = 'translateY(-10px) scaleY(0.25)';
         items.setAttribute('opacity', '1');
         document.getElementById('bannerStatusTag').textContent =
-          `Boarding Bay • ${CITIES[appState.fromCity].name} Terminal (Luggage Bay Open)`;
+          `${getCityName(appState.fromCity)} Terminal`;
       } else {
         hRear.classList.remove('hazard-active');
         hFront.classList.remove('hazard-active');
@@ -2934,8 +3793,8 @@
     }
 
     function updateSummary() {
-      const fromCity = CITIES[appState.fromCity];
-      const toCity = CITIES[appState.toCity];
+      const fromName = getCityName(appState.fromCity);
+      const toName = getCityName(appState.toCity);
       const route = getRouteInfo(appState.fromCity, appState.toCity);
       const depObj = DEPARTURES.find(d => d.id === appState.selectedDepId) || DEPARTURES[1];
       const classMult = document.getElementById('coachClassSelect').value === 'business' ? 4.00 : 0;
@@ -2952,17 +3811,17 @@
 
       const grandTotal = baseTotal + seatTotal + extrasTotal;
 
-      document.getElementById('sumFrom').textContent = fromCity.name;
-      document.getElementById('sumTo').textContent = toCity.name;
+      document.getElementById('sumFrom').textContent = fromName;
+      document.getElementById('sumTo').textContent = toName;
       document.getElementById('sumDateSched').textContent = `${travelDate} • ${depObj.dep} – ${arrTime} (${route.duration})`;
-      document.getElementById('sumDistMeta').textContent = `Distance: ${route.km} km • ${route.highway}`;
+      document.getElementById('sumDistMeta').textContent = `${route.km} km • ${route.highway}`;
 
       document.getElementById('sumBaseLabel').textContent = `${appState.passengers} × Ticket (€${unitFare.toFixed(2)})`;
       document.getElementById('sumBasePrice').textContent = `€${baseTotal.toFixed(2)}`;
 
       document.getElementById('sumSeatLabel').textContent = appState.selectedSeats.length
-        ? `Seats (${appState.selectedSeats.map(s => s.id).join(', ')})`
-        : 'Seat Selection (Auto)';
+        ? `${t('reservedSeats')}: ${appState.selectedSeats.map(s => s.id).join(', ')}`
+        : `${t('reservedSeats')}: Auto`;
       document.getElementById('sumSeatPrice').textContent = `€${seatTotal.toFixed(2)}`;
       document.getElementById('sumExtrasPrice').textContent = `€${extrasTotal.toFixed(2)}`;
       document.getElementById('sumGrandTotal').textContent = `€${grandTotal.toFixed(2)}`;
@@ -2970,13 +3829,13 @@
 
       const ctaBtn = document.getElementById('sidebarCtaBtn');
       if (appState.currentStep === 1) {
-        ctaBtn.textContent = 'Continue to Seat Selection';
+        ctaBtn.textContent = t('btnContinueSeats');
         ctaBtn.style.display = 'inline-flex';
       } else if (appState.currentStep === 2) {
-        ctaBtn.textContent = 'Continue to Passenger & Extras';
+        ctaBtn.textContent = t('btnContinueExtras');
         ctaBtn.style.display = 'inline-flex';
       } else if (appState.currentStep === 3) {
-        ctaBtn.textContent = `Confirm & Pay €${grandTotal.toFixed(2)}`;
+        ctaBtn.textContent = `${t('btnConfirmPay')} €${grandTotal.toFixed(2)}`;
         ctaBtn.style.display = 'inline-flex';
       } else {
         ctaBtn.style.display = 'none';
@@ -2989,42 +3848,51 @@
       else if (appState.currentStep === 3) completeBooking();
     }
 
-    // 9. COMPLETE BOOKING & E-TICKET GENERATION
+    // 11. COMPLETE BOOKING & E-TICKET GENERATION
     function completeBooking() {
-      const fromCity = CITIES[appState.fromCity];
-      const toCity = CITIES[appState.toCity];
+      const fromName = getCityName(appState.fromCity);
+      const toName = getCityName(appState.toCity);
       const route = getRouteInfo(appState.fromCity, appState.toCity);
       const depObj = DEPARTURES.find(d => d.id === appState.selectedDepId) || DEPARTURES[1];
       const arrTime = addMinutesToTime(depObj.dep, route.mins);
       const first = document.getElementById('paxFirstName').value.trim() || 'Thomas';
       const last = document.getElementById('paxLastName').value.trim() || 'Vandenberghe';
+      const refCode = `BC-${Math.floor(100000 + Math.random() * 900000)}`;
+      const bayNum = Math.floor(2 + Math.random() * 7);
+      const seatsStr = appState.selectedSeats.map(s => s.id).join(', ');
+      const totalStr = document.getElementById('sumGrandTotal').textContent;
+      const dateStr = document.getElementById('dateInput').value;
 
-      document.getElementById('ticketFrom').textContent = fromCity.name;
-      document.getElementById('ticketTo').textContent = toCity.name;
+      appState.lastBookedTicket = {
+        ref: refCode,
+        from: fromName,
+        to: toName,
+        dep: depObj.dep,
+        arr: arrTime,
+        pax: `${first} ${last}`,
+        date: dateStr,
+        bay: `Bay ${bayNum}`,
+        seats: seatsStr,
+        total: totalStr
+      };
+
+      document.getElementById('ticketFrom').textContent = fromName;
+      document.getElementById('ticketTo').textContent = toName;
       document.getElementById('ticketDepTime').textContent = depObj.dep;
       document.getElementById('ticketArrTime').textContent = arrTime;
       document.getElementById('ticketDuration').textContent = `${route.duration} (${route.km} km)`;
       document.getElementById('ticketPaxName').textContent = `${first} ${last}`;
-      document.getElementById('ticketDate').textContent = document.getElementById('dateInput').value;
-      document.getElementById('ticketBay').textContent = `Bay ${Math.floor(2 + Math.random() * 7)} • ${fromCity.name} Terminal`;
-      document.getElementById('ticketSeats').textContent = appState.selectedSeats.map(s => s.id).join(', ');
-      document.getElementById('ticketTotal').textContent = document.getElementById('sumGrandTotal').textContent;
-      document.getElementById('ticketRef').textContent = `BC-${Math.floor(100000 + Math.random() * 900000)}`;
+      document.getElementById('ticketDate').textContent = dateStr;
+      document.getElementById('ticketBay').textContent = `Bay ${bayNum} • ${fromName}`;
+      document.getElementById('ticketSeats').textContent = seatsStr;
+      document.getElementById('ticketTotal').textContent = totalStr;
+      document.getElementById('ticketRef').textContent = refCode;
 
       appState.bookingConfirmed = true;
       document.getElementById('stepTab4').disabled = false;
       goToStep(4);
       triggerCoachHorn();
       runRouteSimulation();
-    }
-
-    function jumpToTickets() {
-      document.getElementById('bookingWorkspace').scrollIntoView({ behavior: 'smooth' });
-      if (appState.bookingConfirmed) {
-        goToStep(4);
-      } else {
-        goToStep(1);
-      }
     }
 
     function startNewBooking() {
@@ -3039,10 +3907,278 @@
       goToStep(1);
     }
 
-    // 10. KEYBOARD HORN SHORTCUT ('H') & INITIALIZATION
+    // 12. REAL MULTI-PAGE HASH ROUTER FOR ALL NAV & FOOTER LINKS
+    function navigateTo(path, event) {
+      if (event) event.preventDefault();
+      appState.currentRoutePath = path;
+      window.location.hash = path === '/' ? '' : `#${path}`;
+
+      const homeEl = document.getElementById('homePageContainer');
+      const subEl = document.getElementById('subPageContainer');
+
+      if (path === '/' || !path) {
+        homeEl.style.display = 'block';
+        subEl.classList.remove('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        homeEl.style.display = 'none';
+        subEl.classList.add('active');
+        renderSubPage(path);
+        subEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function renderSubPage(path) {
+      const crumb = document.getElementById('subPageBreadcrumb');
+      const content = document.getElementById('subPageContent');
+
+      if (path === '/routes') {
+        crumb.textContent = t('linkRoutes');
+        const allPairs = Object.keys(ROUTES);
+        const rowsHtml = allPairs.map(key => {
+          const [f, to] = key.split('-');
+          const r = ROUTES[key];
+          return `
+            <tr>
+              <td><strong>${getCityName(f)} &rarr; ${getCityName(to)}</strong></td>
+              <td>${r.highway}</td>
+              <td>${r.km} km</td>
+              <td>${r.duration}</td>
+              <td>${r.freq} / day</td>
+              <td><strong>&euro;${r.fare.toFixed(2)}</strong></td>
+              <td><button type="button" class="btn-primary" style="padding:6px 12px; font-size:0.78rem;" onclick="quickSelectCorridor('${f}','${to}')">${t('step1')}</button></td>
+            </tr>
+          `;
+        }).join('');
+
+        content.innerHTML = `
+          <div class="subpage-header">
+            <h1>${t('linkRoutes')}</h1>
+            <p>${t('heroSubtitle')}</p>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Corridor</th>
+                  <th>Highway</th>
+                  <th>Distance</th>
+                  <th>Duration</th>
+                  <th>Frequency</th>
+                  <th>Standard Fare</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      } else if (path === '/stations') {
+        crumb.textContent = t('linkStations');
+        const stations = [
+          { city: 'brussels', terminal: 'Brussels-South (Midi) Coach Terminal', addr: 'Rue de France 47, 1060 Saint-Gilles', transit: 'Metro Lines 2 & 6, Thalys / Eurostar / SNCB Hub' },
+          { city: 'bruges', terminal: 'Bruges Central Coach Station (Sint-Michiels)', addr: 'Stationsplein 5, 8000 Brugge', transit: 'De Lijn Buses 1, 11, 12 • 10 min walk to Markt' },
+          { city: 'ghent', terminal: 'Ghent-Sint-Pieters Coach Platform B', addr: 'Koningin Maria Hendrikaplein 1, 9000 Gent', transit: 'Tram T1 & T2 Direct to Korenmarkt' },
+          { city: 'antwerp', terminal: 'Antwerp Franklin Rooseveltplaats / Centraal', addr: 'Franklin Rooseveltplaats 12, 2060 Antwerpen', transit: 'Pre-metro Diamant / Astrid, SNCB Antwerpen-Centraal' },
+          { city: 'liege', terminal: 'Liège-Guillemins Intermodal Bus Terminal', addr: 'Place des Guillemins 2, 4000 Liège', transit: 'TEC Bus Hub & Calatrava High-Speed Rail Station' },
+          { city: 'namur', terminal: 'Namur Gare — Boulevard du Nord', addr: 'Boulevard du Nord 12, 5000 Namur', transit: 'TEC Lines 1, 3, 5 & Namur Citadel Cable Car' }
+        ];
+        content.innerHTML = `
+          <div class="subpage-header">
+            <h1>${t('linkStations')}</h1>
+            <p>All BelgiCoach boarding bays are step-free, sheltered, and located directly beside major SNCB rail and metro interchanges.</p>
+          </div>
+          <div class="info-cards-grid">
+            ${stations.map(s => `
+              <div class="info-panel">
+                <span class="season-pill" style="margin-bottom:8px;">${getCityName(s.city)}</span>
+                <h3>${s.terminal}</h3>
+                <p style="margin-bottom:8px;"><strong>Address:</strong> ${s.addr}</p>
+                <p><strong>Connections:</strong> ${s.transit}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (path === '/fleet') {
+        crumb.textContent = t('linkFleet');
+        content.innerHTML = `
+          <div class="subpage-header">
+            <h1>${t('linkFleet')}</h1>
+            <p>${t('amenitiesSub')}</p>
+          </div>
+          <div class="info-cards-grid">
+            <div class="info-panel">
+              <h3>Euro-6 Clean-Diesel &amp; Electric Coaches</h3>
+              <p>Our 2-axle touring fleet features ultra-low-emission Euro-6 Step-E engines and zero-emission battery-electric coaches on short Flanders corridors.</p>
+            </div>
+            <div class="info-panel">
+              <h3>40-Seat Executive Cabin Layout</h3>
+              <p>Spacious 2+2 seating with 84 cm pitch, Row 1 panoramic front glass, Rows 4–5 XL legroom tables, and an onboard WC &amp; espresso station.</p>
+            </div>
+            <div class="info-panel">
+              <h3>Active Safety Suite</h3>
+              <p>Equipped with Advanced Emergency Braking (AEBS), Lane Guard System, adaptive cruise control, and automatic rain/dusk LED headlamps.</p>
+            </div>
+          </div>
+        `;
+      } else if (path === '/manage-booking') {
+        crumb.textContent = t('linkManage');
+        const activeTicketHtml = appState.lastBookedTicket ? `
+          <div class="prose-card" style="margin-top:20px; border-color:var(--emerald-500);">
+            <h2>Active Ticket Found: ${appState.lastBookedTicket.ref}</h2>
+            <p><strong>Route:</strong> ${appState.lastBookedTicket.from} &rarr; ${appState.lastBookedTicket.to} (${appState.lastBookedTicket.date})</p>
+            <p><strong>Departure:</strong> ${appState.lastBookedTicket.dep} &bull; <strong>Seats:</strong> ${appState.lastBookedTicket.seats} &bull; <strong>Passenger:</strong> ${appState.lastBookedTicket.pax}</p>
+            <button type="button" class="btn-primary" onclick="navigateTo('/'); goToStep(4);">View Full QR Boarding Pass</button>
+          </div>
+        ` : '';
+
+        content.innerHTML = `
+          <div class="subpage-header">
+            <h1>${t('linkManage')}</h1>
+            <p>Retrieve your digital boarding pass, check live coach platform status, or modify your departure time.</p>
+          </div>
+          <div class="prose-card">
+            <div class="form-row-2">
+              <div class="field">
+                <label>Booking Reference (e.g. BC-482910)</label>
+                <input type="text" id="lookupRefInput" class="input-control" value="${appState.lastBookedTicket ? appState.lastBookedTicket.ref : 'BC-482910'}" />
+              </div>
+              <div class="field">
+                <label>${t('labelLastName')}</label>
+                <input type="text" id="lookupNameInput" class="input-control" value="Vandenberghe" />
+              </div>
+            </div>
+            <button type="button" class="btn-primary" onclick="lookupTicketDemo()">Retrieve E-Ticket</button>
+            <div id="lookupResultBox">${activeTicketHtml}</div>
+          </div>
+        `;
+      } else if (path === '/luggage-policy') {
+        crumb.textContent = t('linkLuggage');
+        content.innerHTML = `
+          <div class="subpage-header">
+            <h1>${t('linkLuggage')}</h1>
+            <p>Every BelgiCoach ticket includes generous free baggage allowance across all Belgian routes.</p>
+          </div>
+          <div class="prose-card">
+            <h2>1. Included Free Allowance</h2>
+            <ul>
+              <li><strong>1 Carry-On Bag:</strong> Up to 7 kg (max 42 &times; 30 &times; 18 cm) stored in the overhead rack.</li>
+              <li><strong>1 Hold Suitcase:</strong> Up to 23 kg (max 80 &times; 50 &times; 30 cm) stored in the locked underfloor luggage compartment.</li>
+            </ul>
+            <h2>2. Additional Luggage &amp; Folding Bicycles</h2>
+            <p>You may add a second hold suitcase (+&euro;5.00) during Step 3 of booking. Foldable bicycles packed in a protective carry bag travel free as your hold luggage item.</p>
+          </div>
+        `;
+      } else if (path === '/accessibility') {
+        crumb.textContent = t('linkAccess');
+        content.innerHTML = `
+          <div class="subpage-header">
+            <h1>${t('linkAccess')}</h1>
+            <p>Barrier-free intercity travel across Belgium.</p>
+          </div>
+          <div class="prose-card">
+            <h2>Wheelchair Lift &amp; Priority Seating</h2>
+            <p>All BelgiCoach vehicles are equipped with a hydraulic boarding lift and dedicated wheelchair bay. Assistance is provided free of charge at all 6 Belgian terminals—simply notify our support team at least 24 hours prior to departure.</p>
+            <h2>Guide &amp; Assistance Dogs</h2>
+            <p>Certified guide and assistance dogs travel free of charge in the passenger cabin on all routes.</p>
+          </div>
+        `;
+      } else if (path === '/sustainability') {
+        crumb.textContent = t('linkGreen');
+        content.innerHTML = `
+          <div class="subpage-header">
+            <h1>${t('linkGreen')}</h1>
+            <p>Long-distance coach travel is one of the lowest-carbon ways to travel between Belgian cities.</p>
+          </div>
+          <div class="info-cards-grid">
+            <div class="info-panel">
+              <h3>27g CO₂ per Passenger-km</h3>
+              <p>Up to 5&times; lower carbon emissions per passenger compared to a single-occupancy petrol car on the E40 motorway.</p>
+            </div>
+            <div class="info-panel">
+              <h3>100% HVO Renewable Biofuel</h3>
+              <p>Our Brussels–Ghent–Bruges corridor coaches run on certified Hydrotreated Vegetable Oil (HVO100), cutting net lifecycle CO₂ by up to 85%.</p>
+            </div>
+            <div class="info-panel">
+              <h3>Zero-Emission Urban Terminals</h3>
+              <p>All coaches comply with Brussels, Ghent, and Antwerp Low Emission Zone (LEZ) standards.</p>
+            </div>
+          </div>
+        `;
+      } else if (path === '/contact') {
+        crumb.textContent = t('linkContact');
+        content.innerHTML = `
+          <div class="subpage-header">
+            <h1>${t('linkContact')}</h1>
+            <p>Multilingual support in English, Nederlands, and Français — 24 hours a day, 7 days a week.</p>
+          </div>
+          <div class="prose-card">
+            <div class="form-row-2">
+              <div>
+                <h2>Direct Telephone &amp; Operations Desk</h2>
+                <p><strong>Belgium Toll-Free:</strong> +32 2 555 01 90<br /><strong>Head Office:</strong> Avenue Louise 240, 1050 Brussels, Belgium</p>
+              </div>
+              <div>
+                <h2>Send a Message</h2>
+                <div class="field" style="margin-bottom:10px;">
+                  <label>${t('labelEmail')}</label>
+                  <input type="email" class="input-control" placeholder="name@example.be" />
+                </div>
+                <button type="button" class="btn-primary" onclick="this.textContent='Message Sent ✓'">Send Inquiry</button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        // About / Passenger Rights / Privacy / Terms
+        const titles = {
+          '/about': t('linkAbout'),
+          '/passenger-rights': t('linkRights'),
+          '/privacy': t('linkPrivacy'),
+          '/terms': t('linkTerms')
+        };
+        crumb.textContent = titles[path] || t('linkAbout');
+        content.innerHTML = `
+          <div class="subpage-header">
+            <h1>${titles[path] || t('linkAbout')}</h1>
+            <p>BelgiCoach NV/SA &bull; Enterprise Number BE 0742.891.320 &bull; Brussels, Belgium</p>
+          </div>
+          <div class="prose-card">
+            <h2>European Passenger Protection (Regulation EU 181/2011)</h2>
+            <p>BelgiCoach operates in full compliance with European Union Regulation (EU) No 181/2011 concerning the rights of passengers in bus and coach transport, including guaranteed re-routing or full refund in the event of delays exceeding 120 minutes.</p>
+            <h2>GDPR Data Privacy &amp; Security</h2>
+            <p>Passenger contact details are processed strictly for issuing digital e-tickets, real-time SMS delay notifications, and statutory accounting under Belgian law.</p>
+          </div>
+        `;
+      }
+    }
+
+    function lookupTicketDemo() {
+      const box = document.getElementById('lookupResultBox');
+      const ref = document.getElementById('lookupRefInput').value.trim() || 'BC-482910';
+      if (appState.lastBookedTicket) {
+        navigateTo('/');
+        goToStep(4);
+        return;
+      }
+      box.innerHTML = `
+        <div class="terminal-status-banner" style="margin-top:16px;">
+          <span><strong>${ref}</strong> &bull; ${getCityName('brussels')} &rarr; ${getCityName('bruges')} &bull; 11:15 Express &bull; Seat 1A (Confirmed)</span>
+        </div>
+      `;
+    }
+
+    // 13. KEYBOARD HORN SHORTCUT ('H') & INITIALIZATION
     window.addEventListener('keydown', (e) => {
       if (e.key.toLowerCase() === 'h' && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
         triggerCoachHorn();
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const hashPath = window.location.hash.replace(/^#/, '') || '/';
+      if (hashPath !== appState.currentRoutePath) {
+        navigateTo(hashPath);
       }
     });
 
@@ -3051,9 +4187,16 @@
       document.getElementById('dateInput').value = tomorrow;
 
       initCityDropdowns();
+      renderCorridorsGrid();
       setBannerScene(appState.fromCity);
       renderSeatBlueprint();
+      initSeasonAndLiveWeather();
       updateSummary();
+
+      const initialHash = window.location.hash.replace(/^#/, '');
+      if (initialHash && initialHash !== '/') {
+        navigateTo(initialHash);
+      }
     });
   </script>
 </body>
